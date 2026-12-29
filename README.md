@@ -22,6 +22,11 @@
 
 Recording and inference share the follower interface. Only recording needs the leader to supply the target action.
 
+[![Dual-arm imitation learning](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>Mermaid 다이어그램 펼치기</summary>
+
 ```mermaid
 flowchart TD
 A["Leader joints"] --> C["Parallel collection"]
@@ -37,6 +42,8 @@ G --> J
 J --> K["Follower action"]
 ```
 
+</details>
+
 ### Component interfaces
 
 | Component | Input | Output and design decision |
@@ -46,6 +53,11 @@ J --> K["Follower action"]
 | [Command parser](src/dual_arm/scripts/command_control.py) | Local control message | Prioritize stop and reject ambiguous colors. A policy switch must clear the previous policy state. |
 
 ### Policy switch
+
+[![Switching policies between observations](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+
+<details>
+<summary>Mermaid 다이어그램 펼치기</summary>
 
 ```mermaid
 sequenceDiagram
@@ -60,6 +72,8 @@ sequenceDiagram
     F-->>R: Next observation
     R->>F: Action from the selected policy
 ```
+
+</details>
 
 ## 무엇을 바꿨나
 
