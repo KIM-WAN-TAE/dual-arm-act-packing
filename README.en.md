@@ -2,21 +2,15 @@
 
 # Dual-arm manipulation and packing with ACT
 
+## Code overview
+
 I compared camera placement, recording frequency and action horizons on a custom robot. The recorder reads the leader action and follower observation concurrently. During inference a command selects a color-specific ACT policy.
 
-**July 2026 · Undergraduate Paper Award, Institute of Control, Robotics and Systems**　As first author, I presented related work on combining ACT and MoveIt 2 for packaging with a dual-arm robot using cycloidal reducers. This repository covers demonstration collection, ACT training and policy switching.
+**Contribution** · I changed the LeRobot recorder to read leader commands and follower observations concurrently. Waiting for both before writing a frame raised throughput from 10 to 20 FPS on the test rig.
 
-<p align="center"><a href="assets/demo.gif"><img width="400" src="assets/demo.gif" alt="Physical grasping experiment with two camera views"></a></p>
+[`lerobot_record.py`](src/dual_arm/scripts/lerobot_record.py) · [`lerobot_train.py`](src/dual_arm/scripts/lerobot_train.py) · [`command_control.py`](src/dual_arm/scripts/command_control.py)
 
-| Dual-arm hardware | Camera placement study |
-| --- | --- |
-| <img src="docs/portfolio/dual-arm-rig.jpg" alt="Dual-arm rig and objects on a tray" width="420"> | <img src="docs/portfolio/camera-views.png" alt="Gripper and overhead camera views" width="300"> |
-
-The rig and the camera comparison come from separate stages of the project. The original 4000 × 3000 [hardware photo](docs/portfolio/dual-arm-rig.jpg) shows the workspace. Compare the gripper view with the overhead image to see where the fingers obscure the object.
-
-## Related branches
-
-- [`project/arm-control`](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/project/arm-control/README.en.md) · Teleoperation, motion replay and gripper load checks
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -108,6 +102,47 @@ flowchart TB
 
 </details>
 
+## Quick start
+
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch main --single-branch https://github.com/KIM-WAN-TAE/dual-arm-act-packing.git
+cd dual-arm-act-packing
+```
+
+</details>
+
+**Python 3.12 · Flask 3** · From the repository root
+
+```bash
+python3 -m pip install "Flask>=3,<4"
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
+
+Expect `OK` after 10 tests. The suite uses a loopback socket and HTTP test client without driving motors.
+
+### Run the full workflow
+
+Start the local panel with `PYTHONPATH=src python3 -m dual_arm.scripts.web_control`. Match joint IDs and calibration files to the rig before choosing the two- or three-camera command in the [hardware guide](docs/hardware.ko.md).
+
+## Project context
+
+**July 2026 · Undergraduate Paper Award, Institute of Control, Robotics and Systems**　As first author, I presented related work on combining ACT and MoveIt 2 for packaging with a dual-arm robot using cycloidal reducers. This repository covers demonstration collection, ACT training and policy switching.
+
+<p align="center"><a href="assets/demo.gif"><img width="400" src="assets/demo.gif" alt="Physical grasping experiment with two camera views"></a></p>
+
+| Dual-arm hardware | Camera placement study |
+| --- | --- |
+| <img src="docs/portfolio/dual-arm-rig.jpg" alt="Dual-arm rig and objects on a tray" width="420"> | <img src="docs/portfolio/camera-views.png" alt="Gripper and overhead camera views" width="300"> |
+
+The rig and the camera comparison come from separate stages of the project. The original 4000 × 3000 [hardware photo](docs/portfolio/dual-arm-rig.jpg) shows the workspace. Compare the gripper view with the overhead image to see where the fingers obscure the object.
+
+## Related branches
+
+- [`project/arm-control`](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/blob/project/arm-control/README.en.md) · Teleoperation, motion replay and gripper load checks
+
 ## Engineering decisions
 
 | Observation | Change and outcome |
@@ -126,12 +161,7 @@ These are observations from the original experiments. Current green and red chec
 - [Command parser](src/dual_arm/scripts/command_control.py) · [Web panel](src/dual_arm/scripts/web_control.py) · Local TCP, stop priority and rejection of ambiguous colors.
 - [Calibration](src/dual_arm/calibration_io.py) · Validate joint names, bus IDs and ranges before using a file.
 
-## Hardware-free tests
-
-```bash
-python3 -m pip install "Flask>=3,<4"
-PYTHONPATH=src python3 -m unittest discover -s tests -v
-```
+## Test scope
 
 The tests use a loopback socket and Flask test client. The [hardware guide](docs/hardware.ko.md) contains two- and three-camera recording, training and evaluation commands.
 

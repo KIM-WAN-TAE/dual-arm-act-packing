@@ -2,21 +2,15 @@
 
 # 양팔 로봇의 물체 파지와 포장 실험
 
+## 코드 개요
+
 직접 구성한 로봇에서 카메라 시점과 제어 주기가 ACT 모방학습에 미치는 영향을 비교했습니다. 녹화할 때는 관절 상태와 조작 명령을 병렬로 읽고, 추론할 때는 물체 색상에 맞는 정책을 선택합니다.
 
-**2026.07 · 제어로봇시스템학회 학부생 논문상**　관련 연구 「사이클로이드 감속기 기반 양팔로봇의 ACT-MoveIt2 융합 제어 및 패키징 공정 응용」을 제1저자로 발표했습니다. 논문은 ACT와 MoveIt 2를 결합한 포장 공정을 다루며, 이 저장소에서는 시범 수집과 ACT 학습, 정책 전환 코드를 확인할 수 있습니다.
+**주요 기여** · LeRobot 기반 수집기에서 리더 명령과 팔로워 관측을 동시에 읽어 실험 장비의 기록 속도를 10 FPS에서 20 FPS로 높였습니다. 두 값이 모두 도착한 뒤 한 프레임을 저장합니다.
 
-<p align="center"><a href="assets/demo.gif"><img width="400" src="assets/demo.gif" alt="실제 로봇의 물체 파지와 두 카메라 시점"></a></p>
+[`lerobot_record.py`](src/dual_arm/scripts/lerobot_record.py) · [`lerobot_train.py`](src/dual_arm/scripts/lerobot_train.py) · [`command_control.py`](src/dual_arm/scripts/command_control.py)
 
-| Dual-arm hardware | Camera placement study |
-| --- | --- |
-| <img src="docs/portfolio/dual-arm-rig.jpg" alt="Dual-arm rig and objects on a tray" width="420"> | <img src="docs/portfolio/camera-views.png" alt="Gripper and overhead camera views" width="300"> |
-
-왼쪽은 양팔 플랫폼, 오른쪽은 카메라 배치를 비교한 선행 실험입니다. [4000 × 3000 원본 사진](docs/portfolio/dual-arm-rig.jpg)에서 작업 공간을, 오른쪽 두 시점에서 손끝이 물체를 가리는 구간을 확인할 수 있습니다.
-
-## 브랜치별 구현
-
-- [`project/arm-control`](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/tree/project/arm-control) · 텔레오퍼레이션, 모션 재생, 그리퍼 부하 감시
+[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
 ## System architecture
 
@@ -108,6 +102,47 @@ flowchart TB
 
 </details>
 
+## 빠른 실행
+
+<details>
+<summary>이 브랜치 내려받기</summary>
+
+```bash
+git clone --branch main --single-branch https://github.com/KIM-WAN-TAE/dual-arm-act-packing.git
+cd dual-arm-act-packing
+```
+
+</details>
+
+**Python 3.12 · Flask 3** · 저장소 루트에서 실행합니다.
+
+```bash
+python3 -m pip install "Flask>=3,<4"
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
+
+10개 테스트가 통과하면 `OK`가 표시됩니다. 로컬 소켓과 웹 요청을 사용하며 모터는 구동하지 않습니다.
+
+### 실제 구동 조건과 순서
+
+로컬 패널은 `PYTHONPATH=src python3 -m dual_arm.scripts.web_control`로 시작합니다. [장비 설정](docs/hardware.ko.md)에서 관절 ID와 보정 파일을 확인한 뒤 카메라 수에 맞는 수집 명령을 선택하세요.
+
+## 프로젝트 배경
+
+**2026.07 · 제어로봇시스템학회 학부생 논문상**　관련 연구 「사이클로이드 감속기 기반 양팔로봇의 ACT-MoveIt2 융합 제어 및 패키징 공정 응용」을 제1저자로 발표했습니다. 논문은 ACT와 MoveIt 2를 결합한 포장 공정을 다루며, 이 저장소에서는 시범 수집과 ACT 학습, 정책 전환 코드를 확인할 수 있습니다.
+
+<p align="center"><a href="assets/demo.gif"><img width="400" src="assets/demo.gif" alt="실제 로봇의 물체 파지와 두 카메라 시점"></a></p>
+
+| Dual-arm hardware | Camera placement study |
+| --- | --- |
+| <img src="docs/portfolio/dual-arm-rig.jpg" alt="Dual-arm rig and objects on a tray" width="420"> | <img src="docs/portfolio/camera-views.png" alt="Gripper and overhead camera views" width="300"> |
+
+왼쪽은 양팔 플랫폼, 오른쪽은 카메라 배치를 비교한 선행 실험입니다. [4000 × 3000 원본 사진](docs/portfolio/dual-arm-rig.jpg)에서 작업 공간을, 오른쪽 두 시점에서 손끝이 물체를 가리는 구간을 확인할 수 있습니다.
+
+## 브랜치별 구현
+
+- [`project/arm-control`](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/tree/project/arm-control) · 텔레오퍼레이션, 모션 재생, 그리퍼 부하 감시
+
 ## 무엇을 바꿨나
 
 | 문제 | 조치와 관찰 |
@@ -126,12 +161,7 @@ flowchart TB
 - [명령 해석](src/dual_arm/scripts/command_control.py) · [웹 화면](src/dual_arm/scripts/web_control.py) · 로컬 TCP 명령, 정지 우선순위, 잘못된 색상 거부
 - [보정 파일 검증](src/dual_arm/calibration_io.py) · 관절명과 모터 ID, 범위 확인
 
-## 장비 없이 확인하기
-
-```bash
-python3 -m pip install "Flask>=3,<4"
-PYTHONPATH=src python3 -m unittest discover -s tests -v
-```
+## 테스트 범위
 
 테스트는 실제 모터 대신 루프백 소켓과 Flask 테스트 클라이언트를 사용합니다. [하드웨어 실험 안내](docs/hardware.ko.md)에 카메라 2대·3대 구성과 학습·평가 명령을 정리했습니다.
 
