@@ -8,7 +8,7 @@
 
 ## System architecture
 
-Teleoperation, recorded playback and action execution can each write to the bus. Run one writer at a time. In these three paths, only the action server publishes the feedback shown here.
+**Which of these three paths should drive the arm?** Read each column separately. The left follows a leader, the middle replays a recording and the right executes a planned trajectory. Use only one writer on the motor bus at a time. The action server also publishes joint and gripper feedback.
 
 [![Three independent arm control paths](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -19,18 +19,24 @@ Teleoperation, recorded playback and action execution can each write to the bus.
 flowchart TB
     A(["Leader joints · 50 ms timer"])
     B(["Saved motion · JSON · initial pulses"])
-    C(["/scenario_trigger · Int32"])
+    C(["/scenario_trigger · Scenario number"])
     D["TeleopNode · Read joint angles"]
-    E["MotionPlayer · Compute right deltas"]
-    F["MoveIt client · IK · trajectory plan"]
+    E["MotionPlayer · Measure right-arm changes"]
+    F["MoveIt client · Plan joint motion from poses"]
     G["follower_callback · Offset from initial pose"]
-    H["compute_left_goals · Mirror joint deltas"]
+    H["compute_left_goals · Mirror the right-arm changes"]
     I["DualArmActionServer · FollowJointTrajectory"]
     J(["Follower bus · Initial pulse + delta"])
     K(["Dual-arm bus · Left + right goals"])
-    L["Trajectory execution · Motor goals and feedback"]
+    L["Trajectory execution · Send goals and read feedback"]
     M(["JointState · /joint_states · /gripper_states"])
     N(["JointTrajectory · /executed_trajectory"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,B,C source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class D,E,F,G,H,I,L operation
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class J,K,M,N result
     A -->|"read"| D
     B -->|"frames"| E
     C -->|"scenario"| F
