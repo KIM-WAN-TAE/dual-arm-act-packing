@@ -2,13 +2,21 @@
 
 # Dual-arm hardware · Teleoperation and motion replay
 
-## Code overview
+## When to use it
 
-This hardware branch covers the checks that precede demonstration collection. Live following and recorded playback use separate paths so joint directions and reference positions can be examined independently.
+Use this branch when commissioning a dual-arm rig. Check joint direction and zero positions through live following or repeat a known motion with playback.
 
-**Contribution** · The hardware experiments separate calibration and following from load checks. A sustained overload requests a hold from the caller, which owns the motor commands.
+> **Example** · A brief load spike can resemble a jam. With the default settings, seven high readings followed by one normal reading reset the count to zero.
 
-[`teleoperate.py`](src/teleoperate.py) · [`motion_play.py`](src/motion_play.py) · [`gripper_guard.py`](src/gripper_guard.py)
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Follow](src/teleoperate.py#L193-L209) | Map leader movement to the follower using joint direction and reference positions. |
+| [Replay](src/motion_play.py#L107-L142) | Repeat a saved motion to isolate the effect of a changed starting pose. |
+| [Load guard](src/gripper_guard.py#L23-L44) | After eight consecutive samples at or above 80% absolute load, `check()` requests a position hold. |
+
+**My contribution** · I separated the load decision from motor writes so threshold behavior can be tested offline. The caller must implement the hold.
 
 [Architecture](#system-architecture) · [Quick start](#quick-start)
 
@@ -58,7 +66,8 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
@@ -66,6 +75,10 @@ flowchart TB
 | [Playback](src/motion_play.py) | Recorded motion and initial positions | Calculate mirrored goals relative to the initial pose. Check joint directions before replay. |
 | [Action server](src/action.py) | Arm trajectory | Expose joint, gripper and executed trajectory feedback. |
 | [Load guard](src/gripper_guard.py) | Absolute load percentage | Default settings require eight consecutive samples at or above 80 percent. The caller applies the hold. |
+
+[`teleoperate.py`](src/teleoperate.py) · [`motion_play.py`](src/motion_play.py) · [`gripper_guard.py`](src/gripper_guard.py)
+
+</details>
 
 ## Quick start
 

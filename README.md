@@ -2,13 +2,21 @@
 
 # 양팔 하드웨어 · 원격 조작과 모션 재생
 
-## 코드 개요
+## 언제 사용하나요?
 
-시범을 수집하기 전에 양쪽 팔의 초기 위치와 회전 방향을 맞추는 하드웨어 실험입니다. 실시간 추종과 저장한 동작의 재생을 별도로 구성했습니다.
+처음 조립한 양팔 로봇에서 관절 방향과 초기 자세가 맞는지 확인할 때 씁니다. 사람의 움직임을 따라 하는 모드와 저장한 동작을 반복하는 모드를 분리했습니다.
 
-**주요 기여** · 양팔의 초기 자세와 회전 방향을 맞추는 단계에 부하 판정을 분리했습니다. 그리퍼는 연속 과부하를 감지하고 호출부가 현재 위치를 고정하도록 요청합니다.
+> **예시** · 그리퍼 부하가 잠깐 80%를 넘은 것과 물체에 걸려 계속 높은 상태를 구분합니다. 기본 설정에서는 7번 연속 높아도 다음 값이 정상이면 다시 0부터 셉니다.
 
-[`teleoperate.py`](src/teleoperate.py) · [`motion_play.py`](src/motion_play.py) · [`gripper_guard.py`](src/gripper_guard.py)
+## 핵심 기능과 동작 원리
+
+| 기능별 코드 | 처리 방식과 결과 |
+| --- | --- |
+| [실시간 추종](src/teleoperate.py#L193-L209) | 리더의 움직임을 읽어 팔로워에 전달합니다. 관절별 방향과 기준점이 맞아야 같은 방향으로 움직입니다. |
+| [동작 재생](src/motion_play.py#L107-L142) | 같은 기록을 다시 재생해 초기 자세가 달라졌을 때 궤적이 달라지는지 확인합니다. |
+| [부하 감시](src/gripper_guard.py#L23-L44) | 부하의 절댓값이 80% 이상인 상태가 8회 이어지면 `check()`가 위치 유지를 요청합니다. |
+
+**주요 기여** · 부하 판정과 실제 모터 명령을 분리해 장비 없이 경계값을 시험할 수 있게 했습니다. 실제 정지는 호출부가 처리합니다.
 
 [아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
@@ -58,7 +66,8 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
@@ -66,6 +75,10 @@ flowchart TB
 | [Playback](src/motion_play.py) | Recorded motion and initial positions | Calculate mirrored goals relative to the initial pose. Check joint directions before replay. |
 | [Action server](src/action.py) | Arm trajectory | Expose joint, gripper and executed trajectory feedback. |
 | [Load guard](src/gripper_guard.py) | Absolute load percentage | Default settings require eight consecutive samples at or above 80 percent. The caller applies the hold. |
+
+[`teleoperate.py`](src/teleoperate.py) · [`motion_play.py`](src/motion_play.py) · [`gripper_guard.py`](src/gripper_guard.py)
+
+</details>
 
 ## 빠른 실행
 
