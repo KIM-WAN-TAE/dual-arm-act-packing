@@ -1,14 +1,22 @@
-[한국어](README.md) · **English**　 /　[All projects](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/README.en.md)　 /　[CI](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/actions/workflows/checks.yml)
+[한국어](README.md) · **English**　 /　[All projects](https://github.com/KIM-WAN-TAE?tab=repositories)　 /　[CI](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/actions/workflows/checks.yml)
 
 # Dual-arm manipulation and packing with ACT
 
-## Code overview
+## When to use it
 
-I compared camera placement, recording frequency and action horizons on a custom robot. The recorder reads the leader action and follower observation concurrently. During inference a command selects a color-specific ACT policy.
+An operator demonstrates a two-arm packing task. The robot learns which movements to make from camera images and joint positions. This project covers recording, imitation learning and selection of a trained policy by object color.
 
-**Contribution** · I changed the LeRobot recorder to read leader commands and follower observations concurrently. Waiting for both before writing a frame raised throughput from 10 to 20 FPS on the test rig.
+> **Example** · Going from 10 to 20 FPS cuts the recording interval from 100 to 50 ms. Four seconds of motion now yield 80 observation–action pairs instead of 40.
 
-[`lerobot_record.py`](src/dual_arm/scripts/lerobot_record.py) · [`lerobot_train.py`](src/dual_arm/scripts/lerobot_train.py) · [`command_control.py`](src/dual_arm/scripts/command_control.py)
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Record](src/dual_arm/scripts/lerobot_record.py#L800-L819) | Read the operator’s command and follower observation concurrently. Write one frame when both reads finish. |
+| [Train](src/dual_arm/policies/act/modeling_act.py#L125-L134) | Action Chunking Transformer (ACT) predicts a sequence of actions. An 80-step sequence spans four seconds at 20 FPS. |
+| [Select](src/dual_arm/scripts/command_control.py#L55-L98) | Choose the policy for the requested color. A stop instruction takes priority even if the command includes a color. |
+
+**My contribution** · I parallelized the recorder’s two reads and compared camera placement and prediction lengths. The measured 20 FPS describes recording throughput on the rig.
 
 [Architecture](#system-architecture) · [Quick start](#quick-start)
 
@@ -55,13 +63,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Recorder](src/dual_arm/scripts/lerobot_record.py) | Leader action and follower observation | Wait for both reads before adding a frame. Parallel reads reduce waiting time but do not guarantee a common hardware timestamp. |
 | [ACT](src/dual_arm/policies/act/modeling_act.py) | Joint state and images | Predict a sequence of actions. At 20 FPS an 80-step horizon covers four seconds. |
 | [Command parser](src/dual_arm/scripts/command_control.py) | Local control message | Prioritize stop and reject ambiguous colors. A policy switch must clear the previous policy state. |
+
+[`lerobot_record.py`](src/dual_arm/scripts/lerobot_record.py) · [`lerobot_train.py`](src/dual_arm/scripts/lerobot_train.py) · [`command_control.py`](src/dual_arm/scripts/command_control.py)
+
+</details>
 
 ### Policy switch
 

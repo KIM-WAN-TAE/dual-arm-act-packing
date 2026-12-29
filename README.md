@@ -1,14 +1,22 @@
-**한국어** · [English](README.en.md)　 /　[전체 프로젝트](https://github.com/KIM-WAN-TAE)　 /　[CI](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/actions/workflows/checks.yml)
+**한국어** · [English](README.en.md)　 /　[전체 프로젝트](https://github.com/KIM-WAN-TAE?tab=repositories)　 /　[CI](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/actions/workflows/checks.yml)
 
 # 양팔 로봇의 물체 파지와 포장 실험
 
-## 코드 개요
+## 언제 사용하나요?
 
-직접 구성한 로봇에서 카메라 시점과 제어 주기가 ACT 모방학습에 미치는 영향을 비교했습니다. 녹화할 때는 관절 상태와 조작 명령을 병렬로 읽고, 추론할 때는 물체 색상에 맞는 정책을 선택합니다.
+사람이 두 팔로 물건을 집어 포장하는 과정을 시연하면, 로봇이 카메라 영상과 관절 상태를 보고 다음 동작을 따라 하도록 학습합니다. 시연 녹화부터 물체 색상에 맞는 모델 선택까지 다룹니다.
 
-**주요 기여** · LeRobot 기반 수집기에서 리더 명령과 팔로워 관측을 동시에 읽어 실험 장비의 기록 속도를 10 FPS에서 20 FPS로 높였습니다. 두 값이 모두 도착한 뒤 한 프레임을 저장합니다.
+> **예시** · 녹화 속도가 10 FPS에서 20 FPS로 오르면 두 기록 사이의 간격은 100 ms에서 50 ms로 줄어듭니다. 같은 4초 동안 손과 물체의 변화를 40쌍 대신 80쌍의 관측과 명령으로 남길 수 있습니다.
 
-[`lerobot_record.py`](src/dual_arm/scripts/lerobot_record.py) · [`lerobot_train.py`](src/dual_arm/scripts/lerobot_train.py) · [`command_control.py`](src/dual_arm/scripts/command_control.py)
+## 핵심 기능과 동작 원리
+
+| 기능별 코드 | 처리 방식과 결과 |
+| --- | --- |
+| [시연 수집](src/dual_arm/scripts/lerobot_record.py#L800-L819) | 조작자가 움직인 리더 팔의 명령과 실제로 움직이는 팔의 관측을 동시에 읽고, 둘 다 도착하면 한 프레임을 저장합니다. |
+| [모방학습](src/dual_arm/policies/act/modeling_act.py#L125-L134) | ACT는 한 번에 여러 시점의 동작을 예측합니다. 20 FPS로 녹화한 데이터에서 80스텝은 4초 분량입니다. |
+| [모델 선택](src/dual_arm/scripts/command_control.py#L55-L98) | 색상 명령으로 정책을 선택합니다. 정지 명령이 섞여 있으면 색상보다 정지를 우선합니다. |
+
+**주요 기여** · LeRobot 수집기의 두 읽기 작업을 병렬화하고 카메라 배치와 예측 길이를 비교했습니다. 20 FPS는 실험 장비의 녹화 속도입니다.
 
 [아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
@@ -55,13 +63,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Recorder](src/dual_arm/scripts/lerobot_record.py) | Leader action and follower observation | Wait for both reads before adding a frame. Parallel reads reduce waiting time but do not guarantee a common hardware timestamp. |
 | [ACT](src/dual_arm/policies/act/modeling_act.py) | Joint state and images | Predict a sequence of actions. At 20 FPS an 80-step horizon covers four seconds. |
 | [Command parser](src/dual_arm/scripts/command_control.py) | Local control message | Prioritize stop and reject ambiguous colors. A policy switch must clear the previous policy state. |
+
+[`lerobot_record.py`](src/dual_arm/scripts/lerobot_record.py) · [`lerobot_train.py`](src/dual_arm/scripts/lerobot_train.py) · [`command_control.py`](src/dual_arm/scripts/command_control.py)
+
+</details>
 
 ### Policy switch
 
