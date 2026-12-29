@@ -20,26 +20,37 @@ The rig and the camera comparison come from separate stages of the project. The 
 
 ## System architecture
 
-Recording and inference share the follower interface. Only recording needs the leader to supply the target action.
+Parallel reads produce one training pair. During execution the selected ACT policy combines live follower observations with its saved processors.
 
-[![Dual-arm imitation learning](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![ACT recording, training and control](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>View the Mermaid diagram</summary>
 
 ```mermaid
-flowchart TD
-A["Leader joints"] --> C["Parallel collection"]
-B["Follower joints and camera frames"] --> C
-C --> D["Paired action and observation"]
-D --> E["LeRobot dataset"]
-E --> F["ACT training"]
-F --> G["Policy cache"]
-H["Web panel or TCP command"] --> I["Command validation"]
-I --> G
-B --> J["ACT inference"]
-G --> J
-J --> K["Follower action"]
+flowchart TB
+    A(["Leader · Joint targets"])
+    B(["Follower · Joint state · cameras"])
+    C["lerobot_record.py · Wait for both reads"]
+    D[("LeRobotDataset · Observation + action")]
+    E["ACT training · 80 steps at 20 FPS = 4 s"]
+    F(["Web / TCP · Color command"])
+    G[("PolicyRuntime cache · Policy and processors by path")]
+    H["command_control.py · Stop first · reject ambiguous colors"]
+    I["get_or_load_policy_runtime · Reuse cached runtime or load checkpoint"]
+    J["predict_action · Live observation → action chunk"]
+    K(["robot.send_action · Follower joint targets"])
+    A -->|"action"| C
+    B -->|"observation"| C
+    C -->|"add_frame"| D
+    D -->|"episodes"| E
+    E -->|"checkpoints"| G
+    F -->|"parse"| H
+    G -->|"policy runtime"| I
+    H -->|"selected path"| I
+    I -->|"reset on switch"| J
+    J -->|"next action"| K
+    B -.->|" live observation"| J
 ```
 
 </details>
@@ -54,23 +65,31 @@ J --> K["Follower action"]
 
 ### Policy switch
 
-[![Switching policies between observations](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+An accepted color selects a checkpoint by path. The policy and both processors reset before inference on a fresh observation.
+
+[![Switching the active ACT policy](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
 <details>
 <summary>View the Mermaid diagram</summary>
 
 ```mermaid
-sequenceDiagram
-    participant UI as Operator
-    participant R as Recorder
-    participant P as Policy cache
-    participant F as Follower
-    UI->>R: Select a different color
-    R->>P: Resolve the requested policy
-    P-->>R: Policy and processors
-    R->>R: Reset state for the new selection
-    F-->>R: Next observation
-    R->>F: Action from the selected policy
+flowchart TB
+    A(["Web / TCP · Operator command"])
+    B{"command_control.py · Exactly one color and no stop?"}
+    C(["Stop / ambiguous · Do not select a new color"])
+    D{"get_or_load_policy_runtime · Cached path?"}
+    E[("Reuse PolicyRuntime · Policy + processors")]
+    F["make_policy_runtime · Load and cache"]
+    G["reset() · Policy · preprocessor · postprocessor"]
+    H(["predict_action · New observation → follower target"])
+    A -->|"parse"| B
+    B -->|"no switch"| C
+    B -->|"valid color"| D
+    D -->|"hit"| E
+    D -->|"miss"| F
+    E -->|"reuse"| G
+    F -->|"initialized"| G
+    G -->|"next frame"| H
 ```
 
 </details>
