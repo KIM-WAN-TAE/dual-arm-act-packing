@@ -4,6 +4,8 @@
 
 I compared camera placement, recording frequency and action horizons on a custom robot. The recorder reads the leader action and follower observation concurrently. During inference a command selects a color-specific ACT policy.
 
+**July 2026 · Undergraduate Paper Award, Institute of Control, Robotics and Systems**　As first author, I presented related work on combining ACT and MoveIt 2 for packaging with a dual-arm robot using cycloidal reducers. This repository covers demonstration collection, ACT training and policy switching.
+
 <p align="center"><a href="assets/demo.gif"><img width="400" src="assets/demo.gif" alt="Physical grasping experiment with two camera views"></a></p>
 
 | Dual-arm hardware | Camera placement study |

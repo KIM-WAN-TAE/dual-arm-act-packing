@@ -4,6 +4,8 @@
 
 직접 구성한 로봇에서 카메라 시점과 제어 주기가 ACT 모방학습에 미치는 영향을 비교했습니다. 녹화할 때는 관절 상태와 조작 명령을 병렬로 읽고, 추론할 때는 물체 색상에 맞는 정책을 선택합니다.
 
+**2026.07 · 제어로봇시스템학회 학부생 논문상**　관련 연구 「사이클로이드 감속기 기반 양팔로봇의 ACT-MoveIt2 융합 제어 및 패키징 공정 응용」을 제1저자로 발표했습니다. 논문은 ACT와 MoveIt 2를 결합한 포장 공정을 다루며, 이 저장소에서는 시범 수집과 ACT 학습, 정책 전환 코드를 확인할 수 있습니다.
+
 <p align="center"><a href="assets/demo.gif"><img width="400" src="assets/demo.gif" alt="실제 로봇의 물체 파지와 두 카메라 시점"></a></p>
 
 | Dual-arm hardware | Camera placement study |
