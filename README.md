@@ -8,21 +8,40 @@
 
 ## System architecture
 
-Teleoperation, trajectory execution and recorded playback are alternative hardware entry points. Use only one writer on a motor bus at a time.
+Teleoperation, recorded playback and action execution can each write to the bus. Run one writer at a time. In these three paths, only the action server publishes the feedback shown here.
 
-[![Moving two arms from a common reference](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![Three independent arm control paths](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>Mermaid 다이어그램 펼치기</summary>
+<summary>View the Mermaid diagram</summary>
 
 ```mermaid
-flowchart TD
-A["Leader positions"] --> B["TeleopNode"]
-B -->|/teleop_angles| C["Follower callback"]
-D["Recorded motion"] --> E["MotionPlayer"]
-F["Left or right trajectory"] --> G["Action server"]
-G --> H["/joint_states and /gripper_states"]
-G --> I["/executed_trajectory"]
+flowchart TB
+    A(["Leader joints · 50 ms timer"])
+    B(["Saved motion · JSON · initial pulses"])
+    C(["/scenario_trigger · Int32"])
+    D["TeleopNode · Read joint angles"]
+    E["MotionPlayer · Compute right deltas"]
+    F["MoveIt client · IK · trajectory plan"]
+    G["follower_callback · Offset from initial pose"]
+    H["compute_left_goals · Mirror joint deltas"]
+    I["DualArmActionServer · FollowJointTrajectory"]
+    J(["Follower bus · Initial pulse + delta"])
+    K(["Dual-arm bus · Left + right goals"])
+    L["Trajectory execution · Motor goals and feedback"]
+    M(["JointState · /joint_states · /gripper_states"])
+    N(["JointTrajectory · /executed_trajectory"])
+    A -->|"read"| D
+    B -->|"frames"| E
+    C -->|"scenario"| F
+    D -->|"/teleop_angles"| G
+    E -->|"pulse deltas"| H
+    F -->|"left / right"| I
+    G -->|"goals"| J
+    H -->|"sync write"| K
+    I -->|"execute"| L
+    L -->|"state"| M
+    L -->|"executed path"| N
 ```
 
 </details>

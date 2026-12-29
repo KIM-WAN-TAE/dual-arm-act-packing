@@ -1,93 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="716" viewBox="0 0 1200 716" role="img" aria-labelledby="title desc">
-<title id="title">Moving two arms from a common reference</title><desc id="desc">Use one motor-bus writer at a time. The action server is a separate entry point.</desc>
-<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.1" fill="#cfdae9"/></pattern><pattern id="tech" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#31516d" stroke-width="1"/></pattern></defs>
-<rect x="0" y="0" width="1200" height="716" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5" />
-<rect x="0" y="0" width="1200" height="716" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.5" />
-<rect x="0" y="0" width="1200" height="116" rx="0" fill="#10223c" stroke="none" stroke-width="1.5" />
-<rect x="0" y="0" width="9" height="116" rx="0" fill="#43dfbd" stroke="none" stroke-width="1.5" />
-<text x="40" y="37" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17" fill="#76e5cf" font-weight="700" letter-spacing="1.6" text-anchor="start" data-limit="838">DUAL-ARM RIG   /   ROS 2   /   COMPONENT VIEW</text>
-<text x="38" y="85" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="37" fill="#ffffff" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="841">Moving two arms from a common reference</text>
-<g transform="translate(895 0)">
-<rect x="0" y="0" width="305" height="116" rx="0" fill="url(#tech)" stroke="none" stroke-width="1.5" />
-<path d="M45 99H264M59 93H121L114 78H66ZM76 74L103 27L128 37L104 76ZM132 18L202 42L198 60L122 39ZM205 58L216 70M189 77L215 62L237 77M189 77V89M237 77V89" fill="none" stroke="#74a6cd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<circle cx="90" cy="73" r="13" fill="#10223c" stroke="#76e5cf" stroke-width="2.5"/>
-<circle cx="90" cy="73" r="4" fill="#76e5cf" stroke="none" stroke-width="2"/>
-<circle cx="117" cy="28" r="13" fill="#10223c" stroke="#76e5cf" stroke-width="2.5"/>
-<circle cx="117" cy="28" r="4" fill="#76e5cf" stroke="none" stroke-width="2"/>
-<circle cx="201" cy="50" r="13" fill="#10223c" stroke="#76e5cf" stroke-width="2.5"/>
-<circle cx="201" cy="50" r="4" fill="#76e5cf" stroke="none" stroke-width="2"/>
-<path d="M197 81L212 74L228 81V95L212 102L197 95ZM197 81L212 88L228 81M212 88V102" fill="none" stroke="#76e5cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" role="img" aria-labelledby="title desc">
+<title id="title">Three independent arm control paths</title><desc id="desc">Teleoperation, recorded playback and action execution can each write to the bus. Run one writer at a time. Only the action server publishes the feedback shown here.</desc>
+<rect width="100%" height="100%" rx="12" fill="#ffffff"/>
+<g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
+<path d="M190 96 L190 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M190 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="190" cy="96" r="3.7" fill="#365573"/>
+<path d="M480 96 L480 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="480" cy="96" r="3.7" fill="#365573"/>
+<path d="M770 96 L770 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M770 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="770" cy="96" r="3.7" fill="#365573"/>
+<path d="M190 236 L190 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M190 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="190" cy="236" r="3.7" fill="#365573"/>
+<path d="M480 236 L480 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="480" cy="236" r="3.7" fill="#365573"/>
+<path d="M770 236 L770 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M770 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="770" cy="236" r="3.7" fill="#365573"/>
+<path d="M190 376 L190 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M190 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="190" cy="376" r="3.7" fill="#365573"/>
+<path d="M480 376 L480 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="480" cy="376" r="3.7" fill="#365573"/>
+<path d="M770 376 L770 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M770 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="770" cy="376" r="3.7" fill="#365573"/>
+<path d="M722 516 L722 524 Q722 536 710 536 L492 536 Q480 536 480 548 L480 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="722" cy="516" r="3.7" fill="#365573"/>
+<path d="M818 516 L818 524 Q818 536 806 536 L782 536 Q770 536 770 548 L770 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M770 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="818" cy="516" r="3.7" fill="#365573"/>
+<text x="221" y="135" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">read</text>
+<text x="521" y="135" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">frames</text>
+<text x="721" y="135" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">scenario</text>
+<text x="263" y="275" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">/teleop_angles</text>
+<text x="543" y="275" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">pulse deltas</text>
+<text x="717" y="275" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">left / right</text>
+<text x="225" y="415" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">goals</text>
+<text x="535" y="415" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">sync write</text>
+<text x="724" y="415" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">execute</text>
+<text x="480" y="563" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">state</text>
+<text x="770" y="563" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">executed path</text>
+<g id="node-A" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="64" y="24" width="252" height="72" rx="36"/>
 </g>
-<rect x="25" y="140" width="1150" height="207" rx="16" fill="#eaf2ff" stroke="#b2cef3" stroke-width="1.5" />
-<rect x="46" y="155" width="35" height="25" rx="6" fill="#1b5db3" stroke="none" stroke-width="1.5" />
-<text x="63.5" y="173" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="16" fill="white" font-weight="700" letter-spacing="0" text-anchor="middle">01</text>
-<text x="93" y="174" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#1b5db3" font-weight="700" letter-spacing="1.1" text-anchor="start" data-limit="830">LIVE TELEOPERATION</text>
-<rect x="49" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="49" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
-<g transform="translate(70 213) scale(0.9167)">
-<path d="M3 21h11M6 20l1-4 5-6-4-3M12 20l-1-4 5-7-6-5M5 3h5v5H5ZM5 6H3v5l2 2m-2-2-2 2M10 17a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="190" y="58" font-size="21" font-weight="700" fill="#132f4b">Leader joints</text>
+<text x="190" y="82" font-size="17.5" font-weight="400" fill="#284762">50 ms timer</text>
+<g id="node-B" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="354" y="24" width="252" height="72" rx="36"/>
 </g>
-<text x="102" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">LEADER ARM</text>
-<text x="70" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Read joint angles</text>
-<text x="70" y="299" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">50 ms timer period</text>
-<rect x="449" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="449" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
-<g transform="translate(470 213) scale(0.9167)">
-<path d="M1 12h5l3-9 5 18 3-9h6" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="480" y="58" font-size="21" font-weight="700" fill="#132f4b">Saved motion</text>
+<text x="480" y="82" font-size="17.5" font-weight="400" fill="#284762">JSON · initial pulses</text>
+<g id="node-C" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="644" y="24" width="252" height="72" rx="36"/>
 </g>
-<text x="502" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">ROS 2 TOPIC</text>
-<text x="470" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Float64MultiArray</text>
-<text x="470" y="299" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17.5" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">/teleop_angles</text>
-<rect x="849" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="849" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
-<g transform="translate(870 213) scale(0.9167)">
-<path d="M4 7h16v13H4ZM12 7V3m-2 0h4M8 12h1m6 0h1m-7 4h6M1 11v5m22-5v5" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="770" y="58" font-size="21" font-weight="700" fill="#132f4b">/scenario_trigger</text>
+<text x="770" y="82" font-size="17.5" font-weight="400" fill="#284762">Int32</text>
+<g id="node-D" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="56" y="164" width="268" height="72" rx="9"/>
 </g>
-<text x="902" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">FOLLOWER</text>
-<text x="870" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Apply joint goals</text>
-<text x="870" y="299" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Follower callback</text>
-<rect x="25" y="426" width="1150" height="207" rx="16" fill="#e2f6f2" stroke="#9ad8cb" stroke-width="1.5" />
-<rect x="46" y="441" width="35" height="25" rx="6" fill="#007361" stroke="none" stroke-width="1.5" />
-<text x="63.5" y="459" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="16" fill="white" font-weight="700" letter-spacing="0" text-anchor="middle">02</text>
-<text x="93" y="460" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#007361" font-weight="700" letter-spacing="1.1" text-anchor="start" data-limit="830">RECORDED PLAYBACK</text>
-<rect x="49" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="49" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
-<g transform="translate(70 499) scale(0.9167)">
-<path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h4" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="190" y="198" font-size="21" font-weight="700" fill="#132f4b">TeleopNode</text>
+<text x="190" y="222" font-size="17.5" font-weight="400" fill="#284762">Read joint angles</text>
+<g id="node-E" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="346" y="164" width="268" height="72" rx="9"/>
 </g>
-<text x="102" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">RECORDING</text>
-<text x="70" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Motion frames</text>
-<text x="70" y="585" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Initial joint positions</text>
-<rect x="449" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="449" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
-<g transform="translate(470 499) scale(0.9167)">
-<path d="M3 5h5m4 0h9M3 12h10m4 0h4M3 19h4m4 0h10M8 3h4v4H8Zm5 7h4v4h-4ZM7 17h4v4H7Z" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="480" y="198" font-size="21" font-weight="700" fill="#132f4b">MotionPlayer</text>
+<text x="480" y="222" font-size="17.5" font-weight="400" fill="#284762">Compute right deltas</text>
+<g id="node-F" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="636" y="164" width="268" height="72" rx="9"/>
 </g>
-<text x="502" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">MOTIONPLAYER</text>
-<text x="470" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Mirror joint deltas</text>
-<text x="470" y="585" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Reference each arm at start</text>
-<rect x="849" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="849" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
-<g transform="translate(870 499) scale(0.9167)">
-<path d="M3 21h11M6 20l1-4 5-6-4-3M12 20l-1-4 5-7-6-5M5 3h5v5H5ZM5 6H3v5l2 2m-2-2-2 2M10 17a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="770" y="198" font-size="21" font-weight="700" fill="#132f4b">MoveIt client</text>
+<text x="770" y="222" font-size="17.5" font-weight="400" fill="#284762">IK · trajectory plan</text>
+<g id="node-G" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="56" y="304" width="268" height="72" rx="9"/>
 </g>
-<text x="902" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">DYNAMIXEL</text>
-<text x="870" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Write motor goals</text>
-<text x="870" y="585" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Synchronous command</text>
-<path d="M351 261L447 261" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(447 261) rotate(0.0)" fill="#405573"/>
-<text x="400.0" y="247" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">angles</text>
-<path d="M751 261L847 261" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(847 261) rotate(0.0)" fill="#405573"/>
-<text x="800.0" y="247" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">message</text>
-<path d="M351 547L447 547" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(447 547) rotate(0.0)" fill="#405573"/>
-<text x="400.0" y="533" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">frames</text>
-<path d="M751 547L847 547" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(847 547) rotate(0.0)" fill="#405573"/>
-<text x="800.0" y="533" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">targets</text>
-<path d="M37 681L82 681" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(82 681) rotate(0.0)" fill="#405573"/>
-<text x="94" y="687" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#405573" font-weight="600" letter-spacing="0" text-anchor="start">Data / request</text>
-<text x="1164" y="687" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="18" fill="#142c48" font-weight="600" letter-spacing="0" text-anchor="end" data-limit="890">Use one motor-bus writer at a time. The action server is a separate entry point.</text>
-</svg>
+<text x="190" y="338" font-size="21" font-weight="700" fill="#132f4b">follower_callback</text>
+<text x="190" y="362" font-size="17.5" font-weight="400" fill="#284762">Offset from initial pose</text>
+<g id="node-H" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="346" y="304" width="268" height="72" rx="9"/>
+</g>
+<text x="480" y="338" font-size="21" font-weight="700" fill="#132f4b">compute_left_goals</text>
+<text x="480" y="362" font-size="17.5" font-weight="400" fill="#284762">Mirror joint deltas</text>
+<g id="node-I" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="636" y="304" width="268" height="72" rx="9"/>
+</g>
+<text x="770" y="338" font-size="21" font-weight="700" fill="#132f4b">DualArmActionServer</text>
+<text x="770" y="362" font-size="17.5" font-weight="400" fill="#284762">FollowJointTrajectory</text>
+<g id="node-J" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="64" y="444" width="252" height="72" rx="36"/>
+</g>
+<text x="190" y="478" font-size="21" font-weight="700" fill="#132f4b">Follower bus</text>
+<text x="190" y="502" font-size="17.5" font-weight="400" fill="#284762">Initial pulse + delta</text>
+<g id="node-K" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="354" y="444" width="252" height="72" rx="36"/>
+</g>
+<text x="480" y="478" font-size="21" font-weight="700" fill="#132f4b">Dual-arm bus</text>
+<text x="480" y="502" font-size="17.5" font-weight="400" fill="#284762">Left + right goals</text>
+<g id="node-L" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="636" y="444" width="268" height="72" rx="9"/>
+</g>
+<text x="770" y="478" font-size="21" font-weight="700" fill="#132f4b">Trajectory execution</text>
+<text x="770" y="502" font-size="17.5" font-weight="400" fill="#284762">Motor goals and feedback</text>
+<g id="node-M" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="354" y="584" width="252" height="72" rx="36"/>
+</g>
+<text x="480" y="618" font-size="21" font-weight="700" fill="#132f4b">JointState</text>
+<text x="480" y="642" font-size="16.1" font-weight="400" fill="#284762">/joint_states · /gripper_states</text>
+<g id="node-N" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="644" y="584" width="252" height="72" rx="36"/>
+</g>
+<text x="770" y="618" font-size="21" font-weight="700" fill="#132f4b">JointTrajectory</text>
+<text x="770" y="642" font-size="17.5" font-weight="400" fill="#284762">/executed_trajectory</text>
+</g></svg>
