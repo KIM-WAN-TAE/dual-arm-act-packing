@@ -20,7 +20,7 @@
 
 ## System architecture
 
-Parallel reads produce one training pair. During execution the selected ACT policy combines live follower observations with its saved processors.
+**How does a recorded demonstration become a robot action?** Each training example pairs a leader command with the follower’s camera images and joint readings. During execution, a color command selects a trained policy. The dashed path carries fresh observations to that policy for the next movement.
 
 [![ACT recording, training and control](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -29,17 +29,23 @@ Parallel reads produce one training pair. During execution the selected ACT poli
 
 ```mermaid
 flowchart TB
-    A(["Leader · Joint targets"])
-    B(["Follower · Joint state · cameras"])
-    C["lerobot_record.py · Wait for both reads"]
-    D[("LeRobotDataset · Observation + action")]
-    E["ACT training · 80 steps at 20 FPS = 4 s"]
+    A(["Leader arm · Target joint positions"])
+    B(["Follower arm · Cameras and joint positions"])
+    C["lerobot_record.py · Wait for both reads before saving a frame"]
+    D[("LeRobotDataset · Paired observations and actions")]
+    E["ACT training · An 80-step prediction spans 4 s at 20 Hz"]
     F(["Web / TCP · Color command"])
-    G[("PolicyRuntime cache · Policy and processors by path")]
-    H["command_control.py · Stop first · reject ambiguous colors"]
-    I["get_or_load_policy_runtime · Reuse cached runtime or load checkpoint"]
-    J["predict_action · Live observation → action chunk"]
-    K(["robot.send_action · Follower joint targets"])
+    G[("PolicyRuntime cache · Keep each policy with its processors")]
+    H["command_control.py · Prioritize stop and check the color"]
+    I["get_or_load_policy_runtime · Reuse a stored policy or load its checkpoint"]
+    J["predict_action · Predict a sequence from the latest observation"]
+    K(["robot.send_action · Send the next target to the follower"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,B,D,F,G source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class C,E,H,I,J operation
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class K result
     A -->|"action"| C
     B -->|"observation"| C
     C -->|"add_frame"| D
@@ -50,7 +56,7 @@ flowchart TB
     H -->|"selected path"| I
     I -->|"reset on switch"| J
     J -->|"next action"| K
-    B -.->|" live observation"| J
+    B -.->|"live observation"| J
 ```
 
 </details>
@@ -65,7 +71,7 @@ flowchart TB
 
 ### Policy switch
 
-An accepted color selects a checkpoint by path. The policy and both processors reset before inference on a fresh observation.
+**What changes when the operator selects a new color?** The recorder checks the cache before loading a checkpoint. Both paths reset the policy and its input and output processors, so the new selection starts with a fresh observation.
 
 [![Switching the active ACT policy](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
@@ -75,18 +81,26 @@ An accepted color selects a checkpoint by path. The policy and both processors r
 ```mermaid
 flowchart TB
     A(["Web / TCP · Operator command"])
-    B{"command_control.py · Exactly one color and no stop?"}
-    C(["Stop / ambiguous · Do not select a new color"])
-    D{"get_or_load_policy_runtime · Cached path?"}
+    B{"command_control.py · One clear color and no stop request?"}
+    C(["Keep selection unchanged · Stop or ambiguous request"])
+    D{"get_or_load_policy_runtime · Is the checkpoint already in memory?"}
     E[("Reuse PolicyRuntime · Policy + processors")]
-    F["make_policy_runtime · Load and cache"]
+    F["make_policy_runtime · Load the model and its processors"]
     G["reset() · Policy · preprocessor · postprocessor"]
     H(["predict_action · New observation → follower target"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,E source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class F,G operation
+    classDef decision fill:#fff5dc,stroke:#b7761a,color:#7a4505,stroke-width:2px
+    class B,C,D decision
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class H result
     A -->|"parse"| B
     B -->|"no switch"| C
     B -->|"valid color"| D
-    D -->|"hit"| E
-    D -->|"miss"| F
+    D -->|"already loaded"| E
+    D -->|"load now"| F
     E -->|"reuse"| G
     F -->|"initialized"| G
     G -->|"next frame"| H

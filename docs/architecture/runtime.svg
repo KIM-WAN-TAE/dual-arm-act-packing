@@ -1,77 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="820" viewBox="0 0 960 820" role="img" aria-labelledby="title desc">
-<title id="title">Switching the active ACT policy</title><desc id="desc">An accepted color selects a checkpoint by path. The policy and both processors reset before inference on a fresh observation.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="876" viewBox="0 0 960 876" role="img" aria-labelledby="title desc">
+<title id="title">Switching the active ACT policy</title><desc id="desc">The recorder checks the cache before loading a checkpoint. Both paths reset the policy and its input and output processors, so the new selection starts with a fresh observation.</desc>
 <rect width="100%" height="100%" rx="12" fill="#ffffff"/>
 <g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
-<path d="M480 96 L480 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="480" cy="96" r="3.7" fill="#365573"/>
-<path d="M432 236 L432 244 Q432 256 420 256 L277 256 Q265 256 265 268 L265 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="432" cy="236" r="3.7" fill="#365573"/>
-<path d="M528 236 L528 244 Q528 256 540 256 L683 256 Q695 256 695 268 L695 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="528" cy="236" r="3.7" fill="#365573"/>
-<path d="M647 376 L647 384 Q647 396 635 396 L277 396 Q265 396 265 408 L265 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="647" cy="376" r="3.7" fill="#365573"/>
-<path d="M743 376 L743 384 Q743 396 731 396 L707 396 Q695 396 695 408 L695 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="743" cy="376" r="3.7" fill="#365573"/>
-<path d="M265 516 L265 552 Q265 564 277 564 L420 564 Q432 564 432 576 L432 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M432 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="265" cy="516" r="3.7" fill="#365573"/>
-<path d="M695 516 L695 552 Q695 564 683 564 L540 564 Q528 564 528 576 L528 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M528 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="695" cy="516" r="3.7" fill="#365573"/>
-<path d="M480 656 L480 717" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 723 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="480" cy="656" r="3.7" fill="#365573"/>
-<text x="516" y="135" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">parse</text>
-<text x="265" y="283" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">no switch</text>
-<text x="695" y="283" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">valid color</text>
-<text x="265" y="423" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">hit</text>
-<text x="695" y="423" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">miss</text>
-<text x="265" y="542" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">reuse</text>
-<text x="695" y="542" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">initialized</text>
-<text x="537" y="695" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">next frame</text>
-<g id="node-A" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="260" y="24" width="440" height="72" rx="36"/>
+<g id="key">
+<rect x="166" y="23" width="22" height="16" rx="8" fill="#728399"/>
+<text x="246.5" y="37" font-size="17" font-weight="700" fill="#2b435e">Input / data</text>
+<rect x="336" y="23" width="22" height="16" rx="3" fill="#447bbc"/>
+<text x="404.0" y="37" font-size="17" font-weight="700" fill="#123f77">Process</text>
+<path d="M480 31 l6 -8 h12 l6 8 -6 8 h-12 Z" fill="#b7761a"/>
+<text x="588.5" y="37" font-size="17" font-weight="700" fill="#7a4505">Check / exception</text>
+<rect x="705" y="23" width="22" height="16" rx="8" fill="#238270"/>
+<text x="768.0" y="37" font-size="17" font-weight="700" fill="#085949">Output</text>
+</g><path d="M32 60 H928" stroke="#d7e1eb" stroke-width="1.4"/>
+<path d="M480 152 L480 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="480" cy="152" r="3.7" fill="#425c75"/>
+<path d="M432 292 L432 300 Q432 312 420 312 L277 312 Q265 312 265 324 L265 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="432" cy="292" r="3.7" fill="#425c75"/>
+<path d="M528 292 L528 300 Q528 312 540 312 L683 312 Q695 312 695 324 L695 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="528" cy="292" r="3.7" fill="#425c75"/>
+<path d="M647 432 L647 440 Q647 452 635 452 L277 452 Q265 452 265 464 L265 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="647" cy="432" r="3.7" fill="#425c75"/>
+<path d="M743 432 L743 440 Q743 452 731 452 L707 452 Q695 452 695 464 L695 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="743" cy="432" r="3.7" fill="#425c75"/>
+<path d="M265 572 L265 608 Q265 620 277 620 L420 620 Q432 620 432 632 L432 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M432 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="265" cy="572" r="3.7" fill="#425c75"/>
+<path d="M695 572 L695 608 Q695 620 683 620 L540 620 Q528 620 528 632 L528 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M528 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="695" cy="572" r="3.7" fill="#425c75"/>
+<path d="M480 712 L480 773" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 779 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="480" cy="712" r="3.7" fill="#425c75"/>
+<text x="516" y="191" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">parse</text>
+<text x="265" y="339" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">no switch</text>
+<text x="695" y="339" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">valid color</text>
+<text x="265" y="479" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">already loaded</text>
+<text x="695" y="479" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">load now</text>
+<text x="265" y="598" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">reuse</text>
+<text x="695" y="598" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">initialized</text>
+<text x="537" y="751" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">next frame</text>
+<g id="node-A" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<rect x="260" y="80" width="440" height="72" rx="36"/>
 </g>
-<text x="480" y="58" font-size="21" font-weight="700" fill="#132f4b">Web / TCP</text>
-<text x="480" y="82" font-size="17.5" font-weight="400" fill="#284762">Operator command</text>
-<g id="node-B" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<path d="M275 164 h410 l23 36 -23 36 h-410 l-23 -36 Z"/>
+<text x="480" y="114" font-size="21" font-weight="700" fill="#2b435e">Web / TCP</text>
+<text x="480" y="138" font-size="17.5" font-weight="400" fill="#2b435e">Operator command</text>
+<g id="node-B" fill="#fff5dc" stroke="#b7761a" stroke-width="1.8">
+<path d="M275 220 h410 l23 36 -23 36 h-410 l-23 -36 Z"/>
 </g>
-<text x="480" y="198" font-size="21" font-weight="700" fill="#132f4b">command_control.py</text>
-<text x="480" y="222" font-size="17.5" font-weight="400" fill="#284762">Exactly one color and no stop?</text>
-<g id="node-C" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="89" y="304" width="352" height="72" rx="36"/>
+<text x="480" y="254" font-size="21" font-weight="700" fill="#7a4505">command_control.py</text>
+<text x="480" y="278" font-size="17.5" font-weight="400" fill="#7a4505">One clear color and no stop request?</text>
+<g id="node-C" fill="#fff5dc" stroke="#b7761a" stroke-width="1.8">
+<rect x="89" y="360" width="352" height="72" rx="36"/>
 </g>
-<text x="265" y="338" font-size="21" font-weight="700" fill="#132f4b">Stop / ambiguous</text>
-<text x="265" y="362" font-size="17.5" font-weight="400" fill="#284762">Do not select a new color</text>
-<g id="node-D" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<path d="M534 304 h322 l23 36 -23 36 h-322 l-23 -36 Z"/>
+<text x="265" y="394" font-size="21" font-weight="700" fill="#7a4505">Keep selection unchanged</text>
+<text x="265" y="418" font-size="17.5" font-weight="400" fill="#7a4505">Stop or ambiguous request</text>
+<g id="node-D" fill="#fff5dc" stroke="#b7761a" stroke-width="1.8">
+<path d="M534 360 h322 l23 36 -23 36 h-322 l-23 -36 Z"/>
 </g>
-<text x="695" y="338" font-size="21" font-weight="700" fill="#132f4b">get_or_load_policy_runtime</text>
-<text x="695" y="362" font-size="17.5" font-weight="400" fill="#284762">Cached path?</text>
-<g id="node-E" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<path d="M81 453 c0 -12 368 -12 368 0 v54 c0 12 -368 12 -368 0 Z"/><path d="M81 453 c0 10 368 10 368 0" fill="none" stroke-width="1.2"/>
+<text x="695" y="394" font-size="21" font-weight="700" fill="#7a4505">get_or_load_policy_runtime</text>
+<text x="695" y="418" font-size="17.5" font-weight="400" fill="#7a4505">Is the checkpoint already in memory?</text>
+<g id="node-E" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<path d="M81 509 c0 -12 368 -12 368 0 v54 c0 12 -368 12 -368 0 Z"/><path d="M81 509 c0 10 368 10 368 0" fill="none" stroke-width="1.2"/>
 </g>
-<text x="265" y="482" font-size="21" font-weight="700" fill="#132f4b">Reuse PolicyRuntime</text>
-<text x="265" y="503" font-size="17.5" font-weight="400" fill="#284762">Policy + processors</text>
-<g id="node-F" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="511" y="444" width="368" height="72" rx="9"/>
+<text x="265" y="538" font-size="21" font-weight="700" fill="#2b435e">Reuse PolicyRuntime</text>
+<text x="265" y="559" font-size="17.5" font-weight="400" fill="#2b435e">Policy + processors</text>
+<g id="node-F" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="511" y="500" width="368" height="72" rx="9"/>
 </g>
-<text x="695" y="478" font-size="21" font-weight="700" fill="#132f4b">make_policy_runtime</text>
-<text x="695" y="502" font-size="17.5" font-weight="400" fill="#284762">Load and cache</text>
-<g id="node-G" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="252" y="584" width="456" height="72" rx="9"/>
+<text x="695" y="534" font-size="21" font-weight="700" fill="#123f77">make_policy_runtime</text>
+<text x="695" y="558" font-size="17.5" font-weight="400" fill="#123f77">Load the model and its processors</text>
+<g id="node-G" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="252" y="640" width="456" height="72" rx="9"/>
 </g>
-<text x="480" y="618" font-size="21" font-weight="700" fill="#132f4b">reset()</text>
-<text x="480" y="642" font-size="17.5" font-weight="400" fill="#284762">Policy · preprocessor · postprocessor</text>
-<g id="node-H" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="260" y="724" width="440" height="72" rx="36"/>
+<text x="480" y="674" font-size="21" font-weight="700" fill="#123f77">reset()</text>
+<text x="480" y="698" font-size="17.5" font-weight="400" fill="#123f77">Policy · preprocessor · postprocessor</text>
+<g id="node-H" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
+<rect x="260" y="780" width="440" height="72" rx="36"/>
 </g>
-<text x="480" y="758" font-size="21" font-weight="700" fill="#132f4b">predict_action</text>
-<text x="480" y="782" font-size="17.5" font-weight="400" fill="#284762">New observation → follower target</text>
+<text x="480" y="814" font-size="21" font-weight="700" fill="#085949">predict_action</text>
+<text x="480" y="838" font-size="17.5" font-weight="400" fill="#085949">New observation → follower target</text>
 </g></svg>
