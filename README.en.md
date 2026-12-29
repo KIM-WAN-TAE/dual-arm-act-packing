@@ -2,9 +2,15 @@
 
 # Dual-arm hardware · Teleoperation and motion replay
 
+## Code overview
+
 This hardware branch covers the checks that precede demonstration collection. Live following and recorded playback use separate paths so joint directions and reference positions can be examined independently.
 
-<img src="https://raw.githubusercontent.com/KIM-WAN-TAE/dual-arm-act-packing/main/docs/portfolio/dual-arm-rig.jpg" width="680" alt="Dual-arm hardware · Teleoperation and motion replay">
+**Contribution** · The hardware experiments separate calibration and following from load checks. A sustained overload requests a hold from the caller, which owns the motor commands.
+
+[`teleoperate.py`](src/teleoperate.py) · [`motion_play.py`](src/motion_play.py) · [`gripper_guard.py`](src/gripper_guard.py)
+
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -60,6 +66,39 @@ flowchart TB
 | [Playback](src/motion_play.py) | Recorded motion and initial positions | Calculate mirrored goals relative to the initial pose. Check joint directions before replay. |
 | [Action server](src/action.py) | Arm trajectory | Expose joint, gripper and executed trajectory feedback. |
 | [Load guard](src/gripper_guard.py) | Absolute load percentage | Default settings require eight consecutive samples at or above 80 percent. The caller applies the hold. |
+
+## Quick start
+
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch project/arm-control --single-branch https://github.com/KIM-WAN-TAE/dual-arm-act-packing.git
+cd dual-arm-act-packing
+```
+
+</details>
+
+**Python 3.12** · From the repository root
+
+```bash
+PYTHONPATH=src python3 - <<'PY'
+import gripper_guard as guard
+guard.configure(1)
+print([guard.check(81) for _ in range(8)])
+print(guard.check(0))
+PY
+```
+
+Only sample eight returns `True`. The unloaded sample returns `False`.
+
+### Run the system
+
+With ROS 2 and the DYNAMIXEL SDK, verify serial ports, zero offsets, limits and the physical stop. Use `python3 src/teleoperate.py` for live following or `python3 src/motion_play.py` for playback. Keep one writer per motor bus.
+
+## Reference image
+
+<img src="https://raw.githubusercontent.com/KIM-WAN-TAE/dual-arm-act-packing/main/docs/portfolio/dual-arm-rig.jpg" width="680" alt="Dual-arm hardware · Teleoperation and motion replay">
 
 ## What to inspect
 
