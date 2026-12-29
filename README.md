@@ -6,6 +6,59 @@
 
 <p align="center"><a href="assets/demo.gif"><img width="400" src="assets/demo.gif" alt="실제 로봇의 물체 파지와 두 카메라 시점"></a></p>
 
+| Dual-arm hardware | Camera placement study |
+| --- | --- |
+| <img src="docs/portfolio/dual-arm-rig.jpg" alt="Dual-arm rig and objects on a tray" width="420"> | <img src="docs/portfolio/camera-views.png" alt="Gripper and overhead camera views" width="300"> |
+
+왼쪽은 양팔 플랫폼, 오른쪽은 카메라 배치를 비교한 선행 실험입니다. [4000 × 3000 원본 사진](docs/portfolio/dual-arm-rig.jpg)에서 작업 공간을, 오른쪽 두 시점에서 손끝이 물체를 가리는 구간을 확인할 수 있습니다.
+
+## 브랜치별 구현
+
+- [`project/arm-control`](https://github.com/KIM-WAN-TAE/dual-arm-act-packing/tree/project/arm-control) · 텔레오퍼레이션, 모션 재생, 그리퍼 부하 감시
+
+## System architecture
+
+Recording and inference share the follower interface. Only recording needs the leader to supply the target action.
+
+```mermaid
+flowchart TD
+A["Leader joints"] --> C["Parallel collection"]
+B["Follower joints and camera frames"] --> C
+C --> D["Paired action and observation"]
+D --> E["LeRobot dataset"]
+E --> F["ACT training"]
+F --> G["Policy cache"]
+H["Web panel or TCP command"] --> I["Command validation"]
+I --> G
+B --> J["ACT inference"]
+G --> J
+J --> K["Follower action"]
+```
+
+### Component interfaces
+
+| Component | Input | Output and design decision |
+| --- | --- | --- |
+| [Recorder](src/dual_arm/scripts/lerobot_record.py) | Leader action and follower observation | Wait for both reads before adding a frame. Parallel reads reduce waiting time but do not guarantee a common hardware timestamp. |
+| [ACT](src/dual_arm/policies/act/modeling_act.py) | Joint state and images | Predict a sequence of actions. At 20 FPS an 80-step horizon covers four seconds. |
+| [Command parser](src/dual_arm/scripts/command_control.py) | Local control message | Prioritize stop and reject ambiguous colors. A policy switch must clear the previous policy state. |
+
+### Policy switch
+
+```mermaid
+sequenceDiagram
+    participant UI as Operator
+    participant R as Recorder
+    participant P as Policy cache
+    participant F as Follower
+    UI->>R: Select a different color
+    R->>P: Resolve the requested policy
+    P-->>R: Policy and processors
+    R->>R: Reset state for the new selection
+    F-->>R: Next observation
+    R->>F: Action from the selected policy
+```
+
 ## 무엇을 바꿨나
 
 | 문제 | 조치와 관찰 |
