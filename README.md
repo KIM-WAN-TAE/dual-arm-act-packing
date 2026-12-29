@@ -10,6 +10,11 @@
 
 Teleoperation, trajectory execution and recorded playback are alternative hardware entry points. Use only one writer on a motor bus at a time.
 
+[![Moving two arms from a common reference](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>Mermaid 다이어그램 펼치기</summary>
+
 ```mermaid
 flowchart TD
 A["Leader positions"] --> B["TeleopNode"]
@@ -19,6 +24,8 @@ F["Left or right trajectory"] --> G["Action server"]
 G --> H["/joint_states and /gripper_states"]
 G --> I["/executed_trajectory"]
 ```
+
+</details>
 
 ### Component interfaces
 
