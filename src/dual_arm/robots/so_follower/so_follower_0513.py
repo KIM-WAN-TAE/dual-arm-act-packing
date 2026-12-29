@@ -346,13 +346,13 @@ class SOFollower(Robot):
                 if motor_id in self.EXTENDED_POSITION_MOTOR_IDS:
 
                     self._all_acc_values = _expand_motor_values(
-                        config.profile_accelerations,
+                        self.config.profile_accelerations,
                         self._motor_names,
                         200,
                     )
 
                     self._home_vel_values = _expand_motor_values(
-                        config.home_profile_velocities,
+                        self.config.home_profile_velocities,
                         self._motor_names,
                         1000,
                     )

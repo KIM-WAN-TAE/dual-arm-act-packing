@@ -29,7 +29,6 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from pprint import pformat
 from typing import Any, Optional
-from typing import Any
 from collections import deque
 from pynput import keyboard
 
@@ -151,7 +150,7 @@ class DatasetRecordConfig:
     reset_time_s: int | float = 60
     num_episodes: int = 50
     video: bool = True
-    push_to_hub: bool = True
+    push_to_hub: bool = False
     private: bool = False
     tags: list[str] | None = None
     num_image_writer_processes: int = 0
@@ -750,7 +749,7 @@ def record_loop(
                 events["rerecord_episode"] = True
                 break
 
-            if mode == RobotMode.IDLE and policy is not None:
+            if mode in (RobotMode.PACKAGE_START, RobotMode.PACKAGE_COMPLETE) or (mode == RobotMode.IDLE and policy is not None):
                 now = time.perf_counter()
                 if now - last_idle_log_t >= 1.0:
                     logging.info("[Command] Idle mode. Waiting for a policy command.")
@@ -766,10 +765,6 @@ def record_loop(
                 # [개선] 데이터셋이 없어도 추론은 가능해야 하므로 조건 분리
                 target_policy_path = get_policy_path_for_color(target_color)
                 target_chunk_size = get_chunk_size_for_color(target_color)
-                
-                # 만약 command_control에 설정된 경로가 없으면, 현재 실행 시 로드된 기본 정책 경로 사용
-                if not target_policy_path and active_policy_path:
-                    target_policy_path = active_policy_path
                 
                 if target_policy_path:
                     if policy_runtime_cache is None:
@@ -798,8 +793,12 @@ def record_loop(
                             active_policy_path = runtime.path
                         except Exception as e:
                             logging.error(f"[Command] 정책 로드 실패: {e}")
+                            set_command_idle(command_state, command_state_lock)
+                            continue
                 else:
                     logging.warning(f"[Command] 타겟({target_color.value})에 해당하는 정책 경로를 찾을 수 없습니다.")
+                    set_command_idle(command_state, command_state_lock)
+                    continue
 
             # 1. observation / teleop action 읽기
             if policy is None and isinstance(teleop, Teleoperator):
@@ -1064,7 +1063,7 @@ def record(cfg: RecordConfig) -> LeRobotDataset:
         command_state_lock = Lock()
         command_server_thread = None
         if ENABLE_COMMAND_CONTROL:
-            command_server_thread = start_command_server(command_state, command_state_lock, events, host="127.0.0.1", port=8765) 
+            command_server_thread = start_command_server(command_state, command_state_lock, events)
 
         print(
             "\n"

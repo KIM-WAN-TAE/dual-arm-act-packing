@@ -3,7 +3,7 @@
 #
 # Licensed under the Apache License, Version 2.0
 
-import json
+from dual_arm.calibration_io import load_calibration
 import logging
 import os
 import time
@@ -83,46 +83,9 @@ class SOLeader(Teleoperator):
         return False
 
     def _load_calibration_from_json(self) -> None:
-        """
-        calibration 파일을 직접 경로로 읽어서 leader connect 시간을 줄임.
-        """
-        cal_path = Path(self.config.calibration_path).expanduser()
-        if not cal_path.is_absolute():
-            cal_path = cal_path.resolve()
-
-        if not cal_path.exists():
-            fallback_paths = (
-                Path("/home/roma/dual_arm/src/leader_calibration.json"),
-                Path("/home/roma/dual_arm/src/follower_calibration.json"),
-                Path("src/leader_calibration.json"),
-                Path("src/follower_calibration.json"),
-                Path("leader_calibration.json"),
-                Path("follower_calibration.json"),
-            )
-            cal_path = next((p for p in fallback_paths if p.exists()), None)
-
-        if cal_path is None or not cal_path.exists():
-            logger.warning("Leader calibration file NOT FOUND. Falling back to fixed values.")
-            self.calibration = {
-                name: MotorCalibration(
-                    id=m.id,
-                    drive_mode=0,
-                    homing_offset=0,
-                    range_min=0,
-                    range_max=4095,
-                )
-                for name, m in self.bus.motors.items()
-            }
-        else:
-            with open(cal_path, "r") as f:
-                data = json.load(f)
-
-            self.calibration = {
-                name: MotorCalibration(**val)
-                for name, val in data.items()
-            }
-            logger.info(f"Loaded leader calibration directly from {cal_path}")
-
+        motor_ids = {name: motor.id for name, motor in self.bus.motors.items()}
+        data = load_calibration(self.config.calibration_path, motor_ids)
+        self.calibration = {name: MotorCalibration(**row) for name, row in data.items()}
         self.bus.calibration = self.calibration
 
         if self.config.skip_write_calibration:

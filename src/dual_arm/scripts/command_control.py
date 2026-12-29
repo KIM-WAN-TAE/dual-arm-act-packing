@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+import re
 import socket
 from dataclasses import dataclass
 from enum import Enum
@@ -32,14 +33,13 @@ class CommandState:
     raw_text: str = ""
     version: int = 0
 
-GREEN_POLICY_PATH = ("/home/roma/pt/outputs/triple_camera/act/green_0529_chunk100/checkpoints/010000/pretrained_model")
-RED_POLICY_PATH = ("/home/roma/pt/outputs/triple_camera/act/red_0529_chunk100/checkpoints/010000/pretrained_model")
-BLUE_POLICY_PATH = ("/home/roma/pt/outputs/triple_camera/act/blue_0529_chunk80/checkpoints/010000/pretrained_model")
 
+# Override these paths for the trained checkpoints on the control machine.
 POLICY_REGISTRY = {
-    ObjectColor.GREEN: os.getenv("GREEN_POLICY_PATH", GREEN_POLICY_PATH),
-    ObjectColor.RED: os.getenv("RED_POLICY_PATH", RED_POLICY_PATH),
-    ObjectColor.BLUE: os.getenv("BLUE_POLICY_PATH", BLUE_POLICY_PATH),
+    color: os.getenv(
+        f"{color.name}_POLICY_PATH", f"checkpoints/{color.value}/pretrained_model"
+    )
+    for color in (ObjectColor.GREEN, ObjectColor.RED, ObjectColor.BLUE)
 }
 
 CHUNK_REGISTRY = {
@@ -48,42 +48,53 @@ CHUNK_REGISTRY = {
     ObjectColor.BLUE: int(os.getenv("BLUE_CHUNK_SIZE", "80")),
 }
 
-# COMMAND_HOST = os.getenv("COMMAND_HOST", "127.0.0.1")
-# COMMAND_PORT = int(os.getenv("COMMAND_PORT", "8765"))
-COMMAND_HOST = os.getenv("COMMAND_HOST", "192.168.0.3")
+COMMAND_HOST = os.getenv("COMMAND_HOST", "127.0.0.1")
 COMMAND_PORT = int(os.getenv("COMMAND_PORT", "8765"))
 
+
 def parse_command(text: str) -> tuple[RobotMode, ObjectColor]:
-    """
-    Rule-based parser. Replace this function body with an sLLM JSON parser later.
-    """
-    normalized = text.strip().lower()
+    """Parse Korean phrases and whole English tokens. A stop takes priority."""
+    text = " ".join(text.lower().split())
 
-    if any(keyword in normalized for keyword in ("종료", "끝내", "끝", "exit", "quit", "q")):
-        return RobotMode.EXIT, ObjectColor.NONE
+    def matches(*words):
+        return any(
+            re.search(r"(?<![a-z0-9_])" + re.escape(word) + r"(?![a-z0-9_])", text)
+            if word.isascii()
+            else word in text
+            for word in words
+        )
 
-    if any(keyword in normalized for keyword in ("포장시작", "포장 시작", "package start", "package_start")):
-        return RobotMode.PACKAGE_START, ObjectColor.NONE
-
-    if any(keyword in normalized for keyword in ("포장종료", "포장 종료", "포장완료", "package end", "package_end", "package complete", "package_complete")):
+    if matches("멈춰", "정지", "대기", "stop", "idle", "wait"):
+        return RobotMode.IDLE, ObjectColor.NONE
+    if matches(
+        "포장종료",
+        "포장 종료",
+        "포장완료",
+        "포장 완료",
+        "package end",
+        "package_end",
+        "package complete",
+        "package_complete",
+    ):
         return RobotMode.PACKAGE_COMPLETE, ObjectColor.NONE
-
-    if any(keyword in normalized for keyword in ("초기화", "원위치", "홈", "home", "reset")):
+    if matches("종료", "끝내", "끝", "exit", "quit") or text == "q":
+        return RobotMode.EXIT, ObjectColor.NONE
+    if matches("포장시작", "포장 시작", "package start", "package_start"):
+        return RobotMode.PACKAGE_START, ObjectColor.NONE
+    if matches("초기화", "원위치", "홈", "home", "reset"):
         return RobotMode.RESET_HOME, ObjectColor.NONE
 
-    if any(keyword in normalized for keyword in ("멈춰", "정지", "대기", "stop", "idle", "wait")):
-        return RobotMode.IDLE, ObjectColor.NONE
-
-    if any(keyword in normalized for keyword in ("초록", "녹색", "green")):
-        return RobotMode.POLICY, ObjectColor.GREEN
-
-    if any(keyword in normalized for keyword in ("빨강", "빨간", "적색", "red")):
-        return RobotMode.POLICY, ObjectColor.RED
-
-    if any(keyword in normalized for keyword in ("파랑", "파란", "청색", "blue")):
-        return RobotMode.POLICY, ObjectColor.BLUE
-
-    logging.warning("[Command] Unknown command: %s", text)
+    colors = [
+        color
+        for color, words in (
+            (ObjectColor.GREEN, ("초록", "녹색", "green")),
+            (ObjectColor.RED, ("빨강", "빨간", "적색", "red")),
+            (ObjectColor.BLUE, ("파랑", "파란", "청색", "blue")),
+        )
+        if matches(*words)
+    ]
+    if len(colors) == 1:
+        return RobotMode.POLICY, colors[0]
     return RobotMode.IDLE, ObjectColor.NONE
 
 
@@ -107,14 +118,32 @@ def command_input_loop(command_state: CommandState, state_lock: Lock, events: di
             command_state.raw_text = text
             command_state.version += 1
 
-        logging.info("[Command] text=%r mode=%s color=%s", text, mode.value, color.value)
+        logging.info(
+            "[Command] text=%r mode=%s color=%s", text, mode.value, color.value
+        )
 
         if mode == RobotMode.EXIT:
             events["stop_recording"] = True
             break
 
 
-def command_server_loop(command_state: CommandState, state_lock: Lock, events: dict, host: str, port: int):
+def decode_command(line: str) -> tuple[RobotMode, ObjectColor, str]:
+    payload = json.loads(line)
+    if not isinstance(payload, dict):
+        raise ValueError("Expected a JSON object")
+    mode = RobotMode(payload["mode"])
+    color = ObjectColor(payload.get("color", "none"))
+    raw_text = payload.get("raw_text", "")
+    if (mode == RobotMode.POLICY) != (color != ObjectColor.NONE) or not isinstance(
+        raw_text, str
+    ):
+        raise ValueError("Invalid mode, color or text")
+    return mode, color, raw_text
+
+
+def command_server_loop(
+    command_state: CommandState, state_lock: Lock, events: dict, host: str, port: int
+):
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
         server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         server.bind((host, port))
@@ -136,12 +165,9 @@ def command_server_loop(command_state: CommandState, state_lock: Lock, events: d
                         break
 
                     try:
-                        payload = json.loads(raw_line)
-                        mode = RobotMode(payload["mode"])
-                        color = ObjectColor(payload.get("color", ObjectColor.NONE.value))
-                        raw_text = payload.get("raw_text", "")
-                    except Exception as exc:
-                        logging.warning("[Command] Invalid command payload: %r (%s)", raw_line, exc)
+                        mode, color, raw_text = decode_command(raw_line)
+                    except (ValueError, TypeError, KeyError) as exc:
+                        logging.warning("[Command] Invalid command payload: %s", exc)
                         continue
 
                     with state_lock:
@@ -150,7 +176,12 @@ def command_server_loop(command_state: CommandState, state_lock: Lock, events: d
                         command_state.raw_text = raw_text
                         command_state.version += 1
 
-                    logging.info("[Command] received mode=%s color=%s text=%r", mode.value, color.value, raw_text)
+                    logging.info(
+                        "[Command] received mode=%s color=%s text=%r",
+                        mode.value,
+                        color.value,
+                        raw_text,
+                    )
 
                     if mode == RobotMode.EXIT:
                         events["stop_recording"] = True
@@ -188,8 +219,12 @@ def send_command(text: str, host: str = COMMAND_HOST, port: int = COMMAND_PORT):
 
 
 def main():
-    print(f"[Command] lerobot_record 명령 서버로 송신합니다: {COMMAND_HOST}:{COMMAND_PORT}")
-    print("[Command] 예시: 초록 물체 잡아줘 / 빨간 물체 잡아줘 / 파란 물체 잡아줘 / 멈춰 / 초기화 / 종료")
+    print(
+        f"[Command] lerobot_record 명령 서버로 송신합니다: {COMMAND_HOST}:{COMMAND_PORT}"
+    )
+    print(
+        "[Command] 예시: 초록 물체 잡아줘 / 빨간 물체 잡아줘 / 파란 물체 잡아줘 / 멈춰 / 초기화 / 종료"
+    )
 
     while True:
         try:
@@ -213,13 +248,14 @@ def main():
             break
 
 
-def snapshot_command(command_state: Optional[CommandState], state_lock) -> tuple[RobotMode, ObjectColor, int]:
+def snapshot_command(
+    command_state: Optional[CommandState], state_lock
+) -> tuple[RobotMode, ObjectColor, int]:
     if command_state is None or state_lock is None:
         return RobotMode.IDLE, ObjectColor.NONE, 0
 
     with state_lock:
         return command_state.mode, command_state.color, command_state.version
-
 
 
 def set_command_idle(command_state: Optional[CommandState], state_lock):

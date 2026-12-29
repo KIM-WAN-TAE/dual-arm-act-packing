@@ -71,7 +71,7 @@ class SOFollowerConfig:
     # --- 빠른 시작 및 최적화 옵션 (Fast-start & Optimization Options) ---
     
     # 캘리브레이션 파일 경로 (모터의 각도 오프셋 및 가동 범위 설정 파일)
-    calibration_path: str = "/home/roma/dual_arm/src/follower_calibration.json"
+    calibration_path: str = "calibration/follower.json"
     
     # 모터 EEPROM에 캘리브레이션 값 쓰기 생략 (이미 설정된 경우 시간을 단축하기 위해 True 권장)
     skip_write_calibration: bool = True
@@ -148,4 +148,3 @@ class SOFollowerRobotConfig(RobotConfig, SOFollowerConfig):
 
 SO100FollowerConfig: TypeAlias = SOFollowerRobotConfig
 SO101FollowerConfig: TypeAlias = SOFollowerRobotConfig
-

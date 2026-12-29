@@ -33,7 +33,7 @@ class SOLeaderConfig:
     # --- 빠른 시작 및 최적화 옵션 (Fast-start & Optimization Options) ---
     
     # 캘리브레이션 파일 경로 (리더는 팔로워의 파일을 공유하거나 전용 파일을 사용 가능)
-    calibration_path: str = "/home/roma/dual_arm/src/follower_calibration.json"
+    calibration_path: str = "calibration/leader.json"
     
     # 모터 EEPROM에 캘리브레이션 값 쓰기 생략 (리더는 읽기 전용인 경우가 많아 True 권장)
     skip_write_calibration: bool = True

@@ -10,7 +10,11 @@ function addLog(msg, isError = false) {
 function sendCommand(cmd) {
     addLog(`CMD: ${cmd.toUpperCase()} INITIATED`);
     
-    fetch(`/send?command=${cmd}`)
+    fetch('/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({command: cmd}),
+    })
         .then(response => response.json())
         .then(data => {
             if (data.status === 'success') {

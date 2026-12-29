@@ -21,7 +21,7 @@ from pathlib import Path
 
 import cv2
 import torch
-from torchvision.transforms.functional as F  # type: ignore  # noqa: N812
+from torchvision.transforms import functional as F  # type: ignore  # noqa: N812
 from tqdm import tqdm  # type: ignore
 
 from dual_arm.datasets.lerobot_dataset import LeRobotDataset

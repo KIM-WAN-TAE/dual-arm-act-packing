@@ -37,6 +37,7 @@ from dual_arm.configs.policies import PreTrainedConfig
 from dual_arm.datasets.utils import build_dataset_frame
 from dual_arm.policies.factory import make_policy, make_pre_post_processors
 from dual_arm.policies.pretrained import PreTrainedPolicy
+from dual_arm.processor.core import TransitionKey
 from dual_arm.processor import (
     PolicyAction,
     PolicyProcessorPipeline,
