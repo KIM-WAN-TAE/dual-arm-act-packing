@@ -26,15 +26,20 @@ Use this branch when commissioning a dual-arm rig. Check joint direction and zer
 
 Three independent paths can drive the arms. Each column in the diagram represents one choice. Use a single command writer on the motor bus at a time.
 
+[![Dual arms · Three ways to drive the motors](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>How each step works</summary>
+
 1. **Teleoperation** · A 50 ms timer samples the leader joints. Add each change from the starting pose to the follower’s initial motor position.
 2. **Playback** · Read the recorded right-arm motion and starting positions from JSON. Mirror the changes according to joint direction and send paired goals to both arms.
 3. **Planned motion** · A scenario number selects target poses. MoveIt plans a joint trajectory and the action server executes it while publishing joint states, gripper feedback and the executed trajectory.
 4. **Load monitoring** · A separate guard returns true after eight consecutive readings at or above 80% absolute load. The caller must write the measured position back as the goal to hold the gripper.
 
-[![Three independent arm control paths](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TB

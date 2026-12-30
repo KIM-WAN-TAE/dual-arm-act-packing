@@ -1,127 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="736" viewBox="0 0 960 736" role="img" aria-labelledby="title desc">
-<title id="title">Three independent arm control paths</title><desc id="desc">Read each column separately. The left follows a leader, the middle replays a recording and the right executes a planned trajectory. Use only one writer on the motor bus at a time. The action server also publishes joint and gripper feedback.</desc>
-<rect width="100%" height="100%" rx="12" fill="#ffffff"/>
-<g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
-<g id="key">
-<rect x="302" y="23" width="22" height="16" rx="8" fill="#728399"/>
-<text x="358.0" y="37" font-size="17" font-weight="700" fill="#2b435e">Input</text>
-<rect x="423" y="23" width="22" height="16" rx="3" fill="#447bbc"/>
-<text x="491.0" y="37" font-size="17" font-weight="700" fill="#123f77">Process</text>
-<rect x="568" y="23" width="22" height="16" rx="8" fill="#238270"/>
-<text x="631.0" y="37" font-size="17" font-weight="700" fill="#085949">Output</text>
-</g><path d="M32 60 H928" stroke="#d7e1eb" stroke-width="1.4"/>
-<path d="M190 152 L190 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M190 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="190" cy="152" r="3.7" fill="#425c75"/>
-<path d="M480 152 L480 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="480" cy="152" r="3.7" fill="#425c75"/>
-<path d="M770 152 L770 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M770 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="770" cy="152" r="3.7" fill="#425c75"/>
-<path d="M190 292 L190 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M190 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="190" cy="292" r="3.7" fill="#425c75"/>
-<path d="M480 292 L480 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="480" cy="292" r="3.7" fill="#425c75"/>
-<path d="M770 292 L770 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M770 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="770" cy="292" r="3.7" fill="#425c75"/>
-<path d="M190 432 L190 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M190 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="190" cy="432" r="3.7" fill="#425c75"/>
-<path d="M480 432 L480 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="480" cy="432" r="3.7" fill="#425c75"/>
-<path d="M770 432 L770 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M770 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="770" cy="432" r="3.7" fill="#425c75"/>
-<path d="M722 572 L722 580 Q722 592 710 592 L492 592 Q480 592 480 604 L480 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="722" cy="572" r="3.7" fill="#425c75"/>
-<path d="M818 572 L818 580 Q818 592 806 592 L782 592 Q770 592 770 604 L770 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M770 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="818" cy="572" r="3.7" fill="#425c75"/>
-<text x="221" y="191" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">read</text>
-<text x="521" y="191" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">frames</text>
-<text x="721" y="191" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">scenario</text>
-<text x="263" y="331" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">/teleop_angles</text>
-<text x="543" y="331" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">pulse deltas</text>
-<text x="717" y="331" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">left / right</text>
-<text x="225" y="471" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">goals</text>
-<text x="535" y="471" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">sync write</text>
-<text x="724" y="471" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">execute</text>
-<text x="480" y="619" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">state</text>
-<text x="770" y="619" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">executed path</text>
-<g id="node-A" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
-<rect x="64" y="80" width="252" height="72" rx="36"/>
-</g>
-<text x="190" y="114" font-size="21" font-weight="700" fill="#2b435e">Leader joints</text>
-<text x="190" y="138" font-size="17.5" font-weight="400" fill="#2b435e">50 ms timer</text>
-<g id="node-B" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
-<rect x="354" y="80" width="252" height="72" rx="36"/>
-</g>
-<text x="480" y="114" font-size="21" font-weight="700" fill="#2b435e">Saved motion</text>
-<text x="480" y="138" font-size="17.5" font-weight="400" fill="#2b435e">JSON · initial pulses</text>
-<g id="node-C" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
-<rect x="644" y="80" width="252" height="72" rx="36"/>
-</g>
-<text x="770" y="114" font-size="21" font-weight="700" fill="#2b435e">/scenario_trigger</text>
-<text x="770" y="138" font-size="17.5" font-weight="400" fill="#2b435e">Scenario number</text>
-<g id="node-D" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="56" y="220" width="268" height="72" rx="9"/>
-</g>
-<text x="190" y="254" font-size="21" font-weight="700" fill="#123f77">TeleopNode</text>
-<text x="190" y="278" font-size="17.5" font-weight="400" fill="#123f77">Read joint angles</text>
-<g id="node-E" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="346" y="220" width="268" height="72" rx="9"/>
-</g>
-<text x="480" y="254" font-size="21" font-weight="700" fill="#123f77">MotionPlayer</text>
-<text x="480" y="278" font-size="17.5" font-weight="400" fill="#123f77">Measure right-arm changes</text>
-<g id="node-F" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="636" y="220" width="268" height="72" rx="9"/>
-</g>
-<text x="770" y="254" font-size="21" font-weight="700" fill="#123f77">MoveIt client</text>
-<text x="770" y="278" font-size="17.5" font-weight="400" fill="#123f77">Plan joint motion from poses</text>
-<g id="node-G" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="56" y="360" width="268" height="72" rx="9"/>
-</g>
-<text x="190" y="394" font-size="21" font-weight="700" fill="#123f77">follower_callback</text>
-<text x="190" y="418" font-size="17.5" font-weight="400" fill="#123f77">Offset from initial pose</text>
-<g id="node-H" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="346" y="360" width="268" height="72" rx="9"/>
-</g>
-<text x="480" y="394" font-size="21" font-weight="700" fill="#123f77">compute_left_goals</text>
-<text x="480" y="418" font-size="17.5" font-weight="400" fill="#123f77">Mirror the right-arm changes</text>
-<g id="node-I" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="636" y="360" width="268" height="72" rx="9"/>
-</g>
-<text x="770" y="394" font-size="21" font-weight="700" fill="#123f77">DualArmActionServer</text>
-<text x="770" y="418" font-size="17.5" font-weight="400" fill="#123f77">FollowJointTrajectory</text>
-<g id="node-J" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
-<rect x="64" y="500" width="252" height="72" rx="36"/>
-</g>
-<text x="190" y="534" font-size="21" font-weight="700" fill="#085949">Follower bus</text>
-<text x="190" y="558" font-size="17.5" font-weight="400" fill="#085949">Initial pulse + delta</text>
-<g id="node-K" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
-<rect x="354" y="500" width="252" height="72" rx="36"/>
-</g>
-<text x="480" y="534" font-size="21" font-weight="700" fill="#085949">Dual-arm bus</text>
-<text x="480" y="558" font-size="17.5" font-weight="400" fill="#085949">Left + right goals</text>
-<g id="node-L" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="636" y="500" width="268" height="72" rx="9"/>
-</g>
-<text x="770" y="534" font-size="21" font-weight="700" fill="#123f77">Trajectory execution</text>
-<text x="770" y="558" font-size="17.5" font-weight="400" fill="#123f77">Send goals and read feedback</text>
-<g id="node-M" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
-<rect x="354" y="640" width="252" height="72" rx="36"/>
-</g>
-<text x="480" y="674" font-size="21" font-weight="700" fill="#085949">JointState</text>
-<text x="480" y="698" font-size="16.1" font-weight="400" fill="#085949">/joint_states · /gripper_states</text>
-<g id="node-N" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
-<rect x="644" y="640" width="252" height="72" rx="36"/>
-</g>
-<text x="770" y="674" font-size="21" font-weight="700" fill="#085949">JointTrajectory</text>
-<text x="770" y="698" font-size="17.5" font-weight="400" fill="#085949">/executed_trajectory</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="484" viewBox="0 0 920 484" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif">
+<title id="title">Dual arms · Three ways to drive the motors</title><desc id="desc">Teleoperation · Leader angles · Playback · Right arm · JSON · Planning · Scenario ID · Sample at 50 ms · Measure pose change · Mirror motion · Adjust joint signs · MoveIt · Plan a trajectory · Follower goals · Add initial offsets · Paired goals · Send both together · Action server · Report actual motion · Use one writer per motor bus. Call the gripper load guard separately.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536e89"/></marker></defs>
+<rect x="0" y="0" width="920" height="484" rx="15" fill="#fff" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="23" width="128" height="38" rx="7" fill="#163451" stroke="none" stroke-width="1.6"/>
+<text x="90.0" y="49" font-size="21" fill="white" text-anchor="middle" font-weight="700" data-max="112">Dual arms</text>
+<text x="173" y="51" font-size="28" fill="#122d48" text-anchor="start" font-weight="700" data-max="714">Three ways to drive the motors</text>
+<rect x="30.0" y="84" width="265.3333333333333" height="88" rx="12" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
+<path transform="translate(42.0 115.4) scale(1.05)" d="M2 21H16M4 21L5 18H13L14 21M6 18L3 10L7 7L11 17M6 7L15 3L18 6L9 11M17 6L19 9M16 14L16 10L21 8L23 11M7 9H7.1M15 6H15.1" fill="none" stroke="#475f78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="77.0" y="121" font-size="22" fill="#182e45" text-anchor="start" font-weight="700" data-max="206.33333333333331">Teleoperation</text>
+<text x="77.0" y="150" font-size="18.8" fill="#30465d" text-anchor="start" font-weight="400" data-max="206.33333333333331">Leader angles</text>
+<rect x="327.3333333333333" y="84" width="265.3333333333333" height="88" rx="12" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
+<path transform="translate(339.3333333333333 115.4) scale(1.05)" d="M5 2H14L20 8V22H5ZM14 2V8H20M9 12H16M9 16H16" fill="none" stroke="#475f78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="374.3333333333333" y="121" font-size="22" fill="#182e45" text-anchor="start" font-weight="700" data-max="206.33333333333331">Playback</text>
+<text x="374.3333333333333" y="150" font-size="18.8" fill="#30465d" text-anchor="start" font-weight="400" data-max="206.33333333333331">Right arm · JSON</text>
+<rect x="624.6666666666666" y="84" width="265.3333333333333" height="88" rx="12" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
+<path transform="translate(636.6666666666666 115.4) scale(1.05)" d="M2 5L9 2L15 5L22 2V19L15 22L9 19L2 22ZM9 2V19M15 5V22" fill="none" stroke="#475f78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="671.6666666666666" y="121" font-size="22" fill="#182e45" text-anchor="start" font-weight="700" data-max="206.33333333333331">Planning</text>
+<text x="671.6666666666666" y="150" font-size="18.8" fill="#30465d" text-anchor="start" font-weight="400" data-max="206.33333333333331">Scenario ID</text>
+<rect x="30.0" y="206" width="265.3333333333333" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<path transform="translate(42.0 237.4) scale(1.05)" d="M1 12H6L9 3L14 21L17 12H23" fill="none" stroke="#255eb0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="77.0" y="243" font-size="22" fill="#163e75" text-anchor="start" font-weight="700" data-max="206.33333333333331">Sample at 50 ms</text>
+<text x="77.0" y="272" font-size="18.8" fill="#30465d" text-anchor="start" font-weight="400" data-max="206.33333333333331">Measure pose change</text>
+<rect x="327.3333333333333" y="206" width="265.3333333333333" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<path transform="translate(339.3333333333333 237.4) scale(1.05)" d="M3 7H21M17 3L21 7L17 11M21 17H3M7 13L3 17L7 21" fill="none" stroke="#255eb0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="374.3333333333333" y="243" font-size="22" fill="#163e75" text-anchor="start" font-weight="700" data-max="206.33333333333331">Mirror motion</text>
+<text x="374.3333333333333" y="272" font-size="18.8" fill="#30465d" text-anchor="start" font-weight="400" data-max="206.33333333333331">Adjust joint signs</text>
+<rect x="624.6666666666666" y="206" width="265.3333333333333" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<path transform="translate(636.6666666666666 237.4) scale(1.05)" d="M7 6A2.5 2.5 0 1 1 2 6A2.5 2.5 0 1 1 7 6H17A3 3 0 1 1 17 12H7A3 3 0 1 0 7 18H22M18 14L22 18L18 22" fill="none" stroke="#255eb0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="671.6666666666666" y="243" font-size="22" fill="#163e75" text-anchor="start" font-weight="700" data-max="206.33333333333331">MoveIt</text>
+<text x="671.6666666666666" y="272" font-size="18.8" fill="#30465d" text-anchor="start" font-weight="400" data-max="206.33333333333331">Plan a trajectory</text>
+<path d="M162.66666666666666 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M460.0 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M757.3333333333333 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="30.0" y="328" width="265.3333333333333" height="88" rx="12" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
+<path transform="translate(42.0 359.4) scale(1.05)" d="M2 21H16M4 21L5 18H13L14 21M6 18L3 10L7 7L11 17M6 7L15 3L18 6L9 11M17 6L19 9M16 14L16 10L21 8L23 11M7 9H7.1M15 6H15.1" fill="none" stroke="#00755f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="77.0" y="365" font-size="22" fill="#075746" text-anchor="start" font-weight="700" data-max="206.33333333333331">Follower goals</text>
+<text x="77.0" y="394" font-size="18.8" fill="#30465d" text-anchor="start" font-weight="400" data-max="206.33333333333331">Add initial offsets</text>
+<rect x="327.3333333333333" y="328" width="265.3333333333333" height="88" rx="12" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
+<path transform="translate(339.3333333333333 359.4) scale(1.05)" d="M2 21H16M4 21L5 18H13L14 21M6 18L3 10L7 7L11 17M6 7L15 3L18 6L9 11M17 6L19 9M16 14L16 10L21 8L23 11M7 9H7.1M15 6H15.1" fill="none" stroke="#00755f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="374.3333333333333" y="365" font-size="22" fill="#075746" text-anchor="start" font-weight="700" data-max="206.33333333333331">Paired goals</text>
+<text x="374.3333333333333" y="394" font-size="18.8" fill="#30465d" text-anchor="start" font-weight="400" data-max="206.33333333333331">Send both together</text>
+<rect x="624.6666666666666" y="328" width="265.3333333333333" height="88" rx="12" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
+<path transform="translate(636.6666666666666 359.4) scale(1.05)" d="M21 12A9 9 0 1 1 12 3M8 11L12 15L22 4" fill="none" stroke="#00755f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="671.6666666666666" y="365" font-size="22" fill="#075746" text-anchor="start" font-weight="700" data-max="206.33333333333331">Action server</text>
+<text x="671.6666666666666" y="394" font-size="18.8" fill="#30465d" text-anchor="start" font-weight="400" data-max="206.33333333333331">Report actual motion</text>
+<path d="M162.66666666666666 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M460.0 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M757.3333333333333 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="460" y="459" font-size="19.5" fill="#754107" text-anchor="middle" font-weight="700" data-max="860">Use one writer per motor bus. Call the gripper load guard separately.</text>
+</svg>
