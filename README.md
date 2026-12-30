@@ -28,15 +28,20 @@
 
 사람이 포장하는 동안에는 로봇이 본 장면과 사람이 내린 명령을 짝지어 저장합니다. 학습이 끝나면 모델이 새 장면을 보고 사람 대신 다음 명령을 만듭니다.
 
+[![ACT · 사람의 포장 시범을 양팔 동작으로](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+
+<details>
+<summary>단계별 동작 설명</summary>
+
 1. **시연 녹화** · 리더 팔의 목표 관절각과 팔로워의 영상·관절각을 병렬로 읽습니다. 양쪽이 모두 도착해야 LeRobot 데이터에 한 프레임을 추가합니다. 두 장치의 측정 시각이 정확히 같다는 보장은 없습니다.
 2. **동작 학습** · ACT는 한 장면에서 이어질 여러 동작을 한 번에 예측하도록 학습합니다. 20 Hz 기록에서 80개 목표는 이후 4초 동안의 움직임에 해당합니다.
 3. **정책 선택** · 웹이나 TCP 명령에 색상이 하나만 있으면 해당 모델과 전처리·후처리기를 고릅니다. 정지 요청이 우선이며 색상이 모호하면 대기합니다.
 4. **반복 제어** · 현재 영상과 관절각을 모델에 넣고 예측한 시퀀스에서 다음 목표를 팔로워에 보냅니다. 팔이 움직인 뒤의 관측이 다음 예측에 쓰입니다.
 
-[![양팔 로봇의 물체 파지와 포장 실험 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB
@@ -76,10 +81,10 @@ flowchart TB
 
 새 색상의 모델이 메모리에 있으면 재사용하고 없으면 체크포인트를 읽습니다. 어느 쪽이든 모델과 두 처리기의 상태를 초기화해 이전 색상의 남은 동작을 이어서 실행하지 않도록 합니다.
 
-[![색상 전환과 이전 동작 초기화](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+[![ACT · 포장 색상을 바꿀 때 이전 동작 지우기](docs/architecture/runtime.ko.svg)](docs/architecture/runtime.ko.svg)
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB

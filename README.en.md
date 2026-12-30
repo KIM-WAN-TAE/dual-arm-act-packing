@@ -26,15 +26,20 @@ An operator demonstrates a two-arm packing task. The robot learns which movement
 
 During a packing demonstration, the recorder pairs what the robot saw with what the operator commanded. At runtime a trained model supplies the next command from a fresh observation.
 
+[![ACT · From packing demonstrations to arm control](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>How each step works</summary>
+
 1. **Record demonstrations** · Read leader targets and follower images and joint angles concurrently. Append a LeRobot frame once both reads finish. The devices can still have different capture times.
 2. **Train ACT** · Learn to predict a sequence of future joint targets from an observation. At 20 Hz, an 80-step training target covers the next four seconds.
 3. **Select a policy** · A web or TCP command with one unambiguous color selects the model and its input and output processors. Stop takes priority and ambiguous colors leave the robot idle.
 4. **Close the loop** · Feed the latest images and joint angles into the model. Send the next target from its predicted sequence to the follower. The resulting observation informs the next prediction.
 
-[![ACT recording, training and control](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TB
@@ -74,10 +79,10 @@ flowchart TB
 
 Reuse the selected model from memory or load its checkpoint. Both paths reset the policy and both processors so pending actions from the previous color do not carry over.
 
-[![Switching the active ACT policy](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+[![ACT · Clearing old actions on a color change](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TB
