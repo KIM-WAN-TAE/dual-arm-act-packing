@@ -54,11 +54,11 @@ flowchart TB
     I["get_or_load_policy_runtime · Reuse a stored policy or load its checkpoint"]
     J["predict_action · Predict a sequence from the latest observation"]
     K(["robot.send_action · Send the next target to the follower"])
-    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    classDef source fill:#f3f7fb,stroke:#96b9de,color:#18324e,stroke-width:2px
     class A,B,D,F,G source
-    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    classDef operation fill:#e0eaf5,stroke:#709fd2,color:#18324e,stroke-width:2px
     class C,E,H,I,J operation
-    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    classDef result fill:#22466d,stroke:#22466d,color:#ffffff,stroke-width:2px
     class K result
     A -->|"action"| C
     B -->|"observation"| C
@@ -94,13 +94,13 @@ flowchart TB
     F["make_policy_runtime · Load the model and its processors"]
     G["reset() · Policy · preprocessor · postprocessor"]
     H(["predict_action · New observation → follower target"])
-    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    classDef source fill:#f3f7fb,stroke:#96b9de,color:#18324e,stroke-width:2px
     class A,E source
-    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    classDef operation fill:#e0eaf5,stroke:#709fd2,color:#18324e,stroke-width:2px
     class F,G operation
-    classDef decision fill:#fff5dc,stroke:#b7761a,color:#7a4505,stroke-width:2px
+    classDef decision fill:#bdd3ea,stroke:#3c7bbe,color:#162d46,stroke-width:2px
     class B,C,D decision
-    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    classDef result fill:#22466d,stroke:#22466d,color:#ffffff,stroke-width:2px
     class H result
     A -->|"parse"| B
     B -->|"no switch"| C
