@@ -26,9 +26,9 @@
 
 **한국어** · [English](README.en.md#system-architecture)
 
-양팔에 목표를 보내는 방법은 세 가지입니다. 아래 그림의 각 열은 독립적인 실행 경로입니다. 같은 모터 버스에는 한 번에 한 경로만 명령을 보내야 합니다.
+리더를 따라 움직일 때는 관절 변화량을, 녹화 동작을 재생할 때는 좌우로 변환한 목표를, 계획 경로를 실행할 때는 MoveIt 궤적을 사용합니다. 같은 모터에 서로 다른 목표가 들어가지 않도록 **버스마다 한 경로만** 실행합니다.
 
-[![양팔 제어 · 모터에 명령을 보내는 세 가지 방법](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![양팔 제어 · 양팔 모터의 세 가지 제어 경로](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>

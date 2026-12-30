@@ -24,9 +24,9 @@ Use this branch when commissioning a dual-arm rig. Check joint direction and zer
 
 [한국어](README.md#시스템-아키텍처) · **English**
 
-Three independent paths can drive the arms. Each column in the diagram represents one choice. Use a single command writer on the motor bus at a time.
+Teleoperation uses changes in leader angles, playback mirrors a recorded motion, and MoveIt supplies planned trajectories. Run **one command source per motor bus** so conflicting targets cannot reach the same motors.
 
-[![Dual arms · Three ways to drive the motors](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![Dual arms · Three command paths for the arm motors](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>
