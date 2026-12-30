@@ -22,7 +22,14 @@ Use this branch when commissioning a dual-arm rig. Check joint direction and zer
 
 ## System architecture
 
-**Which of these three paths should drive the arm?** Read each column separately. The left follows a leader, the middle replays a recording and the right executes a planned trajectory. Use only one writer on the motor bus at a time. The action server also publishes joint and gripper feedback.
+[한국어](README.md#시스템-아키텍처) · **English**
+
+Three independent paths can drive the arms. Each column in the diagram represents one choice. Use a single command writer on the motor bus at a time.
+
+1. **Teleoperation** · A 50 ms timer samples the leader joints. Add each change from the starting pose to the follower’s initial motor position.
+2. **Playback** · Read the recorded right-arm motion and starting positions from JSON. Mirror the changes according to joint direction and send paired goals to both arms.
+3. **Planned motion** · A scenario number selects target poses. MoveIt plans a joint trajectory and the action server executes it while publishing joint states, gripper feedback and the executed trajectory.
+4. **Load monitoring** · A separate guard returns true after eight consecutive readings at or above 80% absolute load. The caller must write the measured position back as the goal to hold the gripper.
 
 [![Three independent arm control paths](docs/architecture/system.svg)](docs/architecture/system.svg)
 

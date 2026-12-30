@@ -18,16 +18,25 @@
 
 **주요 기여** · 부하 판정과 실제 모터 명령을 분리해 장비 없이 경계값을 시험할 수 있게 했습니다. 실제 정지는 호출부가 처리합니다.
 
-[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
+[아키텍처](#시스템-아키텍처) · [빠른 실행](#빠른-실행)
 
-## System architecture
+<a name="system-architecture"></a>
 
-**Which of these three paths should drive the arm?** Read each column separately. The left follows a leader, the middle replays a recording and the right executes a planned trajectory. Use only one writer on the motor bus at a time. The action server also publishes joint and gripper feedback.
+## 시스템 아키텍처
 
-[![Three independent arm control paths](docs/architecture/system.svg)](docs/architecture/system.svg)
+**한국어** · [English](README.en.md#system-architecture)
+
+양팔에 목표를 보내는 방법은 세 가지입니다. 아래 그림의 각 열은 독립적인 실행 경로입니다. 같은 모터 버스에는 한 번에 한 경로만 명령을 보내야 합니다.
+
+1. **실시간 조작** · 50 ms 주기로 리더의 관절각을 읽습니다. 초기 자세에서 얼마나 움직였는지 구한 뒤 그 변화량을 팔로워의 초기 모터 위치에 더합니다.
+2. **저장 동작 재생** · JSON에서 오른팔의 기록과 기준 위치를 읽습니다. 오른팔의 변화량을 관절 방향에 맞춰 왼팔에 반영하고 양팔 목표를 함께 보냅니다.
+3. **계획 경로 실행** · 시나리오 번호가 들어오면 MoveIt이 목표 자세를 관절 궤적으로 바꿉니다. 액션 서버는 순서대로 실행하면서 관절·그리퍼 상태와 실제 실행 궤적을 발행합니다.
+4. **부하 확인** · 별도 보호 함수는 그리퍼 부하의 절댓값이 80% 이상으로 8회 연속 측정되면 참을 반환합니다. 호출한 쪽이 현재 위치를 목표로 다시 써야 그리퍼가 멈춥니다.
+
+[![양팔 하드웨어 · 원격 조작과 모션 재생 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -67,16 +76,16 @@ flowchart TB
 </details>
 
 <details>
-<summary>Component interfaces and source files</summary>
+<summary>관련 소스와 인터페이스</summary>
 
-| Component | Input | Output and design decision |
+| 구성 요소 | 입력 | 처리와 출력 |
 | --- | --- | --- |
-| [Teleoperation](src/teleoperate.py) | Leader joint readings | Publish Float64MultiArray every 50 ms and handle follower goals. The timer period is a target. |
-| [Playback](src/motion_play.py) | Recorded motion and initial positions | Calculate mirrored goals relative to the initial pose. Check joint directions before replay. |
-| [Action server](src/action.py) | Arm trajectory | Expose joint, gripper and executed trajectory feedback. |
-| [Load guard](src/gripper_guard.py) | Absolute load percentage | Default settings require eight consecutive samples at or above 80 percent. The caller applies the hold. |
+| [원격조작](src/teleoperate.py) | 리더 관절각 | 50 ms 타이머로 목표를 전달합니다. 실제 주기는 장비에 따라 달라집니다. |
+| [재생](src/motion_play.py) | 기록과 초기 자세 | 오른팔 변화량을 왼팔에 반영합니다. |
+| [액션 서버](src/action.py) | 관절 궤적 | 관절·그리퍼 상태와 실행 궤적을 돌려줍니다. |
+| [부하 감시](src/gripper_guard.py) | 그리퍼 부하 | 8회 연속 기준을 넘으면 호출부에 유지 요청을 알립니다. |
 
-[`teleoperate.py`](src/teleoperate.py) · [`motion_play.py`](src/motion_play.py) · [`gripper_guard.py`](src/gripper_guard.py)
+[`teleoperate.py`](src/teleoperate.py) · [`motion_play.py`](src/motion_play.py) · [`action.py`](src/action.py) · [`gripper_guard.py`](src/gripper_guard.py)
 
 </details>
 
