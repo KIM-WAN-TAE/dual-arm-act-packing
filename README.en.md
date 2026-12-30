@@ -22,7 +22,14 @@ An operator demonstrates a two-arm packing task. The robot learns which movement
 
 ## System architecture
 
-**How does a recorded demonstration become a robot action?** Each training example pairs a leader command with the follower’s camera images and joint readings. During execution, a color command selects a trained policy. The dashed path carries fresh observations to that policy for the next movement.
+[한국어](README.md#시스템-아키텍처) · **English**
+
+During a packing demonstration, the recorder pairs what the robot saw with what the operator commanded. At runtime a trained model supplies the next command from a fresh observation.
+
+1. **Record demonstrations** · Read leader targets and follower images and joint angles concurrently. Append a LeRobot frame once both reads finish. The devices can still have different capture times.
+2. **Train ACT** · Learn to predict a sequence of future joint targets from an observation. At 20 Hz, an 80-step training target covers the next four seconds.
+3. **Select a policy** · A web or TCP command with one unambiguous color selects the model and its input and output processors. Stop takes priority and ambiguous colors leave the robot idle.
+4. **Close the loop** · Feed the latest images and joint angles into the model. Send the next target from its predicted sequence to the follower. The resulting observation informs the next prediction.
 
 [![ACT recording, training and control](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -63,22 +70,9 @@ flowchart TB
 
 </details>
 
-<details>
-<summary>Component interfaces and source files</summary>
+### Switching colors without carrying over actions
 
-| Component | Input | Output and design decision |
-| --- | --- | --- |
-| [Recorder](src/dual_arm/scripts/lerobot_record.py) | Leader action and follower observation | Wait for both reads before adding a frame. Parallel reads reduce waiting time but do not guarantee a common hardware timestamp. |
-| [ACT](src/dual_arm/policies/act/modeling_act.py) | Joint state and images | Predict a sequence of actions. At 20 FPS an 80-step horizon covers four seconds. |
-| [Command parser](src/dual_arm/scripts/command_control.py) | Local control message | Prioritize stop and reject ambiguous colors. A policy switch must clear the previous policy state. |
-
-[`lerobot_record.py`](src/dual_arm/scripts/lerobot_record.py) · [`lerobot_train.py`](src/dual_arm/scripts/lerobot_train.py) · [`command_control.py`](src/dual_arm/scripts/command_control.py)
-
-</details>
-
-### Policy switch
-
-**What changes when the operator selects a new color?** The recorder checks the cache before loading a checkpoint. Both paths reset the policy and its input and output processors, so the new selection starts with a fresh observation.
+Reuse the selected model from memory or load its checkpoint. Both paths reset the policy and both processors so pending actions from the previous color do not carry over.
 
 [![Switching the active ACT policy](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
@@ -112,6 +106,19 @@ flowchart TB
     F -->|"initialized"| G
     G -->|"next frame"| H
 ```
+
+</details>
+
+<details>
+<summary>Component interfaces and source files</summary>
+
+| Component | Input | Output and design decision |
+| --- | --- | --- |
+| [Recorder](src/dual_arm/scripts/lerobot_record.py) | Leader action and follower observation | Wait for both reads before adding a frame. Parallel reads reduce waiting time but do not guarantee a common hardware timestamp. |
+| [ACT](src/dual_arm/policies/act/modeling_act.py) | Joint state and images | Predict a sequence of actions. At 20 FPS an 80-step horizon covers four seconds. |
+| [Command parser](src/dual_arm/scripts/command_control.py) | Local control message | Prioritize stop and reject ambiguous colors. A policy switch must clear the previous policy state. |
+
+[`lerobot_record.py`](src/dual_arm/scripts/lerobot_record.py) · [`lerobot_train.py`](src/dual_arm/scripts/lerobot_train.py) · [`command_control.py`](src/dual_arm/scripts/command_control.py)
 
 </details>
 
