@@ -24,9 +24,9 @@ An operator demonstrates a two-arm packing task. The robot learns which movement
 
 [한국어](README.md#시스템-아키텍처) · **English**
 
-During a packing demonstration, the recorder pairs what the robot saw with what the operator commanded. At runtime a trained model supplies the next command from a fresh observation.
+The recorder reads operator commands and robot observations in parallel. It saves a frame **only after both reads finish**. ACT learns from those pairs, then the selected color policy predicts the next motion from fresh observations.
 
-[![ACT · From packing demonstrations to arm control](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![ACT · Recording demonstrations and controlling both arms](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>
@@ -79,7 +79,7 @@ flowchart TB
 
 Reuse the selected model from memory or load its checkpoint. Both paths reset the policy and both processors so pending actions from the previous color do not carry over.
 
-[![ACT · Clearing old actions on a color change](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
+[![ACT · Resetting pending actions on a color change](docs/architecture/runtime.svg)](docs/architecture/runtime.svg)
 
 <details>
 <summary>View detailed flow · Mermaid</summary>

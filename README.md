@@ -26,9 +26,9 @@
 
 **한국어** · [English](README.en.md#system-architecture)
 
-사람이 포장하는 동안에는 로봇이 본 장면과 사람이 내린 명령을 짝지어 저장합니다. 학습이 끝나면 모델이 새 장면을 보고 사람 대신 다음 명령을 만듭니다.
+사람이 내린 명령과 로봇이 본 장면을 병렬로 읽고 **두 입력이 모두 도착해야** 한 프레임을 저장합니다. ACT는 이렇게 짝지은 기록을 학습하고, 실행 중에는 선택한 색상에 맞춰 새 관측에서 다음 동작을 예측합니다.
 
-[![ACT · 사람의 포장 시범을 양팔 동작으로](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![ACT · 시연 녹화와 색상별 양팔 제어](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>
@@ -81,7 +81,7 @@ flowchart TB
 
 새 색상의 모델이 메모리에 있으면 재사용하고 없으면 체크포인트를 읽습니다. 어느 쪽이든 모델과 두 처리기의 상태를 초기화해 이전 색상의 남은 동작을 이어서 실행하지 않도록 합니다.
 
-[![ACT · 포장 색상을 바꿀 때 이전 동작 지우기](docs/architecture/runtime.ko.svg)](docs/architecture/runtime.ko.svg)
+[![ACT · 색상 변경 시 이전 동작 초기화](docs/architecture/runtime.ko.svg)](docs/architecture/runtime.ko.svg)
 
 <details>
 <summary>세부 처리 흐름 보기 · Mermaid</summary>
